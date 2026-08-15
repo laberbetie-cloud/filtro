@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analizador Teológico Trascendental - Lealtad e Invariantes</title>
+    <style>
+        :root {
+            --primary: #1e293b;
+            --secondary: #0f172a;
+            --accent: #2563eb;
+            --accent-light: #eff6ff;
+            --text: #334155;
+            --bg: #f8fafc;
+            --ser-color: #0d9488;
+            --hacer-color: #ea580c;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        h1 {
+            color: var(--primary);
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+
+        .selector-box {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            background-color: white;
+            font-size: 1rem;
+            color: var(--primary);
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .card {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            background-color: #ffffff;
+            display: none;
+        }
+
+        .card.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .badge-ser {
+            background-color: #ccfbf1;
+            color: var(--ser-color);
+        }
+
+        .badge-hacer {
+            background-color: #ffedd5;
+            color: var(--hacer-color);
+        }
+
+        .section-title {
+            font-weight: 700;
+            color: var(--secondary);
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .bible-text {
+            font-style: italic;
+            background-color: #f1f5f9;
+            border-left: 4px solid #94a3b8;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.95rem;
+        }
+
+        .highlight-box {
+            background-color: var(--accent-light);
+            border-left: 4px solid var(--accent);
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .diagram {
+            font-family: monospace;
+            white-space: pre-wrap;
+            background-color: #0f172a;
+            color: #38bdf8;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            border-left: 4px solid #3b82f6;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #94a3b8;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Como ser leales ante pruebas de Fé</h1>
+    <div class="subtitle">Estudio Exegético de Lealtad, Evidencias y Respuestas Espirituales</div>
+
+    <div class="selector-box">
+        <label for="questionSelector">Seleccione un bloque de análisis teológico:</label>
+        <select id="questionSelector" onchange="showAnalysis()">
+            <option value="">-- Seleccione una opción de la lista --</option>
+            <option value="b1">Bloque 1 (Preguntas 1-3): La Crisis del Discurso y la Lealtad del Remanente</option>
+            <option value="b2">Bloque 2 (Preguntas 4-6): La Estructura del Anclaje ante la Adversidad</option>
+            <option value="b3">Bloque 3 (Preguntas 7-9): La Evidencia Cósmica frente al Escepticismo</option>
+            <option value="b4">Bloque 4 (Preguntas 10-12): El Canon Inspirado contra la Duda Histórica</option>
+            <option value="b5">Bloque 5 (Preguntas 13-16): El Fruto Eclesial y la Identidad Colectiva</option>
+            <option value="b6">Bloque 6 (Preguntas 17-18): El Escenario Escatológico y la Victoria del Justo</option>
+            <option value="bc">Bloque de Cierre: Recapitulación del Cuadro General (Resumen de los 3 Pilares)</option>
+        </select>
+    </div>
+
+    <!-- CARDS DE CONTENIDO -->
+
+    <!-- Bloque 1 -->
+    <div id="b1" class="card">
+        <span class="badge badge-ser">Dimensión EOS: SER (Espiritualidad)</span>
+        
+        <div class="section-title">📊 Diagrama Estructurado:</div>
+        <div class="diagram">[ Milagro Visual: Panes Multiplicados ] ➔ Alta Expectativa Carnal
+                  │
+      [ Discurso del Pan de Vida ] ➔ Paradoja / Ofensa Intelectual
+                  │
+    ┌─────────────┴─────────────┐
+    ▼                           ▼
+[Discipulado Superficial]   [El Remanente Fiel]
+(Abandono/Escándalo)     (Anclaje en las "Palabras de Vida")</div>
+
+        <div class="section-title">📖 Base Escritural:</div>
+        <div class="bible-text">
+            «Señor, ¿a quién iremos? Tú tienes palabras de vida eterna». (Juan 6:68) <br>
+            «Verdad, verdad os digo: Si no coméis la carne del Hijo del hombre... no tenéis vida en vosotros». (Juan 6:53)
+        </div>
+        
+        <div class="section-title">⚛️  (Pregunta):</div>
+        <p>La polarización inevitable del alma humana frente a la transición de los milagros visibles (materiales) hacia los misterios profundos (espirituales) de la verdad divina.</p>
+        
+        <div class="section-title">📜  (Principio Bíblico):</div>
+        <p>La verdadera fe no se fundamenta en la digestión de beneficios temporales, sino en la asimilación existencial e íntima del sacrificio de Cristo.</p>
+        
+        <div class="section-title">✨ Clave Espiritual (Lo Eterno):</div>
+        <div class="highlight-box">El escándalo de la verdad es el tamiz de Dios. Quienes buscan el pan transitorio huyen ante el pan eterno; la lealtad mística emerge cuando el espíritu reconoce la voz del Creador más allá de su capacidad de comprensión racional.</div>
+    </div>
+
+    <!-- Bloque 2 -->
+    <div id="b2" class="card">
+        <span class="badge badge-hacer">Dimensión EOS: HACER (Ética de la Resistencia)</span>
+        
+        <div class="section-title">📊 Diagrama Estructurado:</div>
+        <div class="diagram">[ Tormenta Existencial / Pruebas de Fe ]
+                  │
+                  ▼
+      [ ¿Raíz sobre qué suelo? ]
+                  │
+    ┌─────────────┴─────────────┐
+    ▼                           ▼
+[ Suelo Arenoso: Emoción ]   [ Suelo Rocoso: Fundamento ]
+(Movido por la prueba)       (Establecido y Arraigado)
+                             └─► Colosenses 1:23</div>
+
+        <div class="section-title">📖 Base Escritural:</div>
+        <div class="bible-text">
+            «Si permanecéis fundados y firmes en la fe, y sin moveros de la esperanza del evangelio...». (Colosenses 1:23)
+        </div>
+        
+        <div class="section-title">⚛️  (Pregunta):</div>
+        <p>La vulnerabilidad inherente de las estructuras espirituales humanas frente a los embates de las crisis existenciales, y la urgencia de un cimiento absoluto.</p>
+        
+        <div class="section-title">📜  (Principio Bíblico):</div>
+        <p>La inmutabilidad del carácter del creyente no depende de la ausencia de tormentas, sino de la profundidad invisible de su anclaje teológico y de su arraigo histórico en la verdad.</p>
+        
+        <div class="section-title">✨ Clave Espiritual (Lo Eterno):</div>
+        <div class="highlight-box">La prueba exterior revela la arquitectura interior. Dios permite que los vientos golpeen el edificio de la fe para que el alma descubra si está sostenida por sus propias construcciones mentales o por la Roca Eterna.</div>
+    </div>
+
+    <!-- Bloque 3 -->
+    <div id="b3" class="card">
+        <span class="badge badge-ser">Dimensión EOS: SER (Contemplación y Razón)</span>
+        
+        <div class="section-title">📊 Diagrama Estructurado:</div>
+        <div class="diagram">    [ El Cosmos Visible / Creación ]
+                  │
+                  ▼ (Lectura Intelectual y Espiritual)
+    [ "Las cosas invisibles de Dios" ]
+                  │
+    ┌─────────────┴─────────────┐
+    ▼                           ▼
+[ Ceguera Voluntaria ]        [ Epifanía Racional ]
+(Duda / Explicación)         (Digno de recibir la gloria)
+                            └─► Romanos 1:20 / Apoc 4:11</div>
+
+        <div class="section-title">📖 Base Escritural:</div>
+        <div class="bible-text">
+            «Señor, digno eres de recibir la gloria... porque tú creaste todas las cosas». (Apocalipsis 4:11) <br>
+            «Porque las cosas invisibles de él... se hacen claramente visibles desde la creación del mundo...». (Romanos 1:20)
+        </div>
+        
+        <div class="section-title">⚛️  (Pregunta):</div>
+        <p>El conflicto epistemológico entre la observación mecánica del universo y la iluminación espiritual que reconoce la autoría del Creador detrás de las leyes naturales.</p>
+        
+        <div class="section-title">📜  (Principio Bíblico):</div>
+        <p>El orden material es un lenguaje no verbal estructurado por el Logos; el escepticismo ante la creación no es una falta de evidencia científica, sino un velo en el discernimiento del corazón.</p>
+        
+        <div class="section-title">✨ Clave Espiritual (Lo Eterno):</div>
+        <div class="highlight-box">El macrocosmos es un espejo del Ser divino. Cada criatura y ley cósmica sostiene una nota del himno eterno; dudar del Creador es negar el testimonio que el propio ser del hombre grita en cada latido.</div>
+    </div>
+
+    <!-- Bloque 4 -->
+    <div id="b4" class="card">
+        <span class="badge badge-hacer">Dimensión EOS: HACER (Estudio y Validación)</span>
+        
+        <div class="section-title">📊 Diagrama Estructurado:</div>
+        <div class="diagram">   [ Texto Sagrado: Datos Históricos + Leyes Físicas ]
+                          │
+                          ▼ (Efecto del Fuego)
+           [ Crisol de la Prueba Textual ]
+                          │
+    ┌─────────────────────┴─────────────────────┐
+    ▼                                           ▼
+[ Material Perecedero: Hojarasca ]   [ Metales Preciosos: Oro / Plata ]
+(Fábulas, opiniones humanas)         (Inspiración Divina Inalterable)
+                                     └─► 1 Corintios 3:12-13</div>
+
+        <div class="section-title">📖 Base Escritural:</div>
+        <div class="bible-text">
+            «Toda la Escritura es inspirada por Dios, y útil para enseñar...». (2 Timoteo 3:16) <br>
+            «Él extiende el norte sobre el vacío, cuelga la tierra sobre nada». (Job 26:7) <br>
+            «Porque el día la declarará, pues por el fuego será manifestada...». (1 Corintios 3:13)
+        </div>
+        
+        <div class="section-title">⚛️  (Pregunta):</div>
+        <p>La validación empírica, histórica y ética de la Revelación escrita frente a los cuestionamientos críticos y las debilidades del entendimiento humano.</p>
+        
+        <div class="section-title">📜  (Principio Bíblico):</div>
+        <p>La autoría divina de las Escrituras se autoconfirma a través de su precisión científica anticipada, su exactitud cronológica y su poder regenerador inalterable por el tiempo.</p>
+        
+        <div class="section-title">✨ Clave Espiritual (Lo Eterno):</div>
+        <div class="highlight-box">La Palabra escrita es la condensación en el tiempo del Pensamiento Eterno. Cuando el fuego de la duda purifica las interpretaciones humanas, lo único que permanece intacto es el diamante absoluto de la verdad divina.</div>
+    </div>
+
+    <!-- Bloque 5 -->
+    <div id="b5" class="card">
+        <span class="badge badge-ser">Dimensión EOS: SER / HACER (Comunidad Activa)</span>
+        
+        <div class="section-title">📊 Diagrama Estructurado:</div>
+        <div class="diagram">             [ Declaración de Intenciones ] (Señor, Señor)
+                          │
+                          ▼ (El Filtro de Cristo)
+                  [ Inspección del Fruto ]
+                          │
+    ┌─────────────────────┴─────────────────────┐
+    ▼                                           ▼
+[ Fábulas e Intereses Propios ]            [ Acciones Concretas ]
+(Oídos de rascar, desvío)         (Evangelización Mundial, Amor Activo)
+                                 └─► Mat 24:14 / Juan 13:35</div>
+
+        <div class="section-title">📖 Base Escritural:</div>
+        <div class="bible-text">
+            «Por sus frutos los conoceréis». (Mateo 7:20) <br>
+            «Y será predicado este evangelio del reino en todo el mundo...». (Mateo 24:14) <br>
+            «En esto conocerán todos que sois mis discípulos, si tuviereis amor los unos con los otros». (Juan 13:35)
+        </div>
+        
+        <div class="section-title">⚛️  (Pregunta):</div>
+        <p>Los criterios de discernimiento comunitario y ontológico que permiten distinguir al verdadero agente del Reino frente a las falsificaciones institucionales o individuales.</p>
+        
+        <div class="section-title">📜  (Principio Bíblico):</div>
+        <p>La legitimidad de una comunidad espiritual no radica en su elocuencia o misticismo abstracto, sino en la visibilidad de su amor práctico y en la ejecución global del mandato de su Señor.</p>
+        
+        <div class="section-title">✨ Clave Espiritual (Lo Eterno):</div>
+        <div class="highlight-box">El Nombre de Dios es santificado en la tierra cuando el carácter de su pueblo se convierte en una extensión viva de su amor y soberanía. La Iglesia verdadera no se define por un discurso, sino por encarnar las leyes del orden eterno en el tejido social humano.</div>
+    </div>
+
+    <!-- Bloque 6 -->
+    <div id="b6" class="card">
+        <span class="badge badge-hacer">Dimensión EOS: HACER (Escatología Victoriosa)</span>
+        
+        <div class="section-title">📊 Diagrama Estructurado:</div>
+        <div class="diagram">         [ Tiempos Peligrosos / Engañadores en Auge ]
+                               │
+                               ▼
+             [ El Hombre de Dios en el Crisol ]
+                               │
+    ┌──────────────────────────┴──────────────────────────┐
+    ▼                                                     ▼
+[ Descomposición Externa ]                         [ Perfección Interna ]
+(Hombres malos empeoran)                        (Enteramente instruido para toda buena obra)
+                                              └─► 2 Timoteo 3:16-17</div>
+
+        <div class="section-title">📖 Base Escritural:</div>
+        <div class="bible-text">
+            «También debes saber esto: que en los postreros días vendrán tiempos peligrosos». (2 Timoteo 3:1) <br>
+            «Mas los malos hombres y los engañadores irán de mal en peor...». (2 Timoteo 3:13)
+        </div>
+        
+        <div class="section-title">⚛️  (Pregunta):</div>
+        <p>La agudización de la entropía moral y el engaño sistemático en las etapas culminantes de la historia humana como desafío extremo a la integridad espiritual.</p>
+        
+        <div class="section-title">📜  (Principio Bíblico):</div>
+        <p>A medida que la oscuridad histórica aumenta en densidad, la provisión divina mediante la Escritura intensifica su poder perfeccionador para blindar al creyente.</p>
+        
+        <div class="section-title">✨ Clave Espiritual (Lo Eterno):</div>
+        <div class="highlight-box">El colapso de los sistemas del mundo es la antesala de la manifestación plena del orden divino. La crisis no destruye al justo, sino que acelera su proceso de maduración, transformándolo en un testigo inquebrantable de la eternidad en medio del caos temporal.</div>
+    </div>
+
+    <!-- Bloque Cierre -->
+    <div id="bc" class="card">
+        <span class="badge badge-ser" style="background-color:#e0f2fe; color:#0369a1;">SÍNTESIS TRASCENDENTAL</span>
+        
+        <div class="section-title">📊 Arquitectura de la Estabilidad Integral:</div>
+        <div class="diagram">        [ LOS TRES PILARES CONTRA LA DUDA ]
+                            │
+      ┌─────────────────────┼─────────────────────┐
+      ▼                     ▼                     ▼
+[ La Creación ]      [ La Escritura ]      [ El Respaldo Activo ]
+(Poder Eterno)       (Guía Infalible)      (Fruto Colectivo)
+      │                     │                     │
+      └─────────────────────┼─────────────────────┘
+                            ▼
+               [ ESTABILIDAD ABSOLUTA DEL ALMA ]</div>
+
+        <div class="section-title">🛠️ Desglose del Escudo de Fe:</div>
+        <ul>
+            <li><strong>Sustento del Pilar 1 (Creación):</strong> Anula la duda intelectual básica sobre la existencia y el poder original del Hacedor.</li>
+            <li><strong>Sustento del Pilar 2 (Escritura):</strong> Anula la duda existencial sobre el propósito, proveyendo el mapa de ruta infalible.</li>
+            <li><strong>Sustento del Pilar 3 (Respaldo):</strong> Anula la duda comunitaria y relacional al identificar dónde opera visiblemente el Amor y el Espíritu hoy.</li>
+        </ul>
+        <div class="highlight-box" style="margin-top:20px; font-weight:600; text-align:center;">
+            "La lealtad no es ignorancia; es el conocimiento profundo y relacional de un Dios que sostiene el Cosmos, preserva su Palabra y guía a su Pueblo."
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    Analizador de Invariantes Atómicos © 2026 • Teología, Filosofía y Comunicación Efectiva
+</footer>
+
+<script>
+    function showAnalysis() {
+        // Ocultar todas las tarjetas
+        var cards = document.getElementsByClassName('card');
+        for (var i = 0; i < cards.length; i++) {
+            cards[i].classList.remove('active');
+        }
+
+        // Obtener el valor seleccionado
+        var selector = document.getElementById('questionSelector');
+        var selectedValue = selector.value;
+
+        // Mostrar la tarjeta correspondiente si existe selección
+        if (selectedValue) {
+            var selectedCard = document.getElementById(selectedValue);
+            if (selectedCard) {
+                selectedCard.classList.add('active');
+            }
+        }
+    }
+</script>
+
+</body>
+</html>

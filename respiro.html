@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Ritmo de la Paz Exterior</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --text-color: #2c3e50;
+            --accent-color: #16a085;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+
+        .quote-box {
+            background-color: #e8f8f5;
+            border-left: 5px solid var(--accent-color);
+            padding: 20px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .quote-text {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #117a65;
+            text-align: center;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .action-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .copy-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 2px 5px rgba(22, 160, 133, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .copy-btn:hover {
+            background-color: #117a65;
+            transform: translateY(-1px);
+        }
+
+        .copy-btn.copied {
+            background-color: #27ae60;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            border: 1px solid #eaeded;
+        }
+
+        h2 {
+            color: var(--accent-color);
+            font-size: 1.4rem;
+            margin-top: 0;
+            border-bottom: 2px solid #f2f4f4;
+            padding-bottom: 10px;
+        }
+
+        .highlight-box {
+            background-color: #fcf3cf;
+            border-left: 4px solid #f39c12;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+            font-size: 0.98rem;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            margin-bottom: 15px;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        li::before {
+            content: "•";
+            color: var(--accent-color);
+            font-weight: bold;
+            font-size: 1.5rem;
+            position: absolute;
+            left: 0;
+            top: -4px;
+        }
+
+        .steps-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            background: #fdfefe;
+            border: 1px dashed #bdc3c7;
+            border-radius: 6px;
+            padding: 15px;
+        }
+
+        .step-number {
+            background: var(--accent-color);
+            color: white;
+            font-weight: bold;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .step-content strong {
+            color: #2c3e50;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            font-size: 0.9rem;
+            color: #95a5a6;
+            border-top: 1px solid #d5dbdb;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>El Arte Convivencial del Ritmo Interno</h1>
+            <p class="subtitle">Una perspectiva práctica sobre la anatomía de las relaciones humanas</p>
+        </header>
+
+        <!-- Aforismo Principal -->
+        <div class="quote-box">
+            <p class="quote-text" id="aforismo">«La oración lubrica el tendón de la paz; la mansedumbre absorbe el impacto.»</p>
+        </div>
+        
+        <!-- Botón Interactiva de Copiado -->
+        <div class="action-container">
+            <button class="copy-btn" id="btnCopiar" onclick="copiarTexto()">Copiar aforismo para compartir</button>
+        </div>
+
+        <!-- Sección 1: Análisis Anatómico y Física del Impacto -->
+        <div class="card">
+            <h2>1. La Anatomía del Conflicto</h2>
+            <p>En el plano de las relaciones humanas, la convivencia real no nace de que todos piensen exactamente igual (uniformidad). Nace de saber gestionar las diferencias sin romper los puentes comunes. Dos elementos estructurales gobiernan esta dinámica:</p>
+            
+            <ul>
+                <li><strong>El Vínculo de la Paz:</strong> Es el ligamento (<em>syndesmos</em>) que mantiene unidos los huesos de la estructura comunitaria. Si se descuida la vida interior, este tejido relacional se reseca y se vuelve rígido, volviéndose propenso a desgarros ante cualquier diferencia de criterios.</li>
+                <li><strong>La Mansedumbre (<em>prautes</em>):</strong> Es el cartílago y el líquido sinovial que amortigua los golpes directos. No representa debilidad ni cobardía, sino energía y fuerza puestas voluntariamente bajo control.</li>
+            </ul>
+
+            <div class="highlight-box">
+                <strong>La analogía de la ingeniería:</strong> En la física y la ingeniería, un amortiguador absorbe la energía cinética de un impacto para que esta no rompa la estructura interna. Espiritualmente, la mansedumbre opera exactamente igual: disipa la agresión externa impidiendo el choque rígido del ego.
+            </div>
+        </div>
+
+        <!-- Sección 2: El Ritmo Respiratorio aplicado -->
+        <div class="card">
+            <h2>2. La Gimnasia Mental Diaria</h2>
+            <p>Para mantener este sistema lubricado y evitar reacciones mecánicas o agresivas, es útil entrenar el alma bajo tres ritmos esenciales:</p>
+            
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <strong>Inhalar (Dinamización):</strong> Espacio de introspección profunda a través de la meditación. Cargamos el interior con intenciones limpias y un compromiso activo por cuidar a quienes nos rodean.
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <strong>Sostener (Asimilación):</strong> La pausa consciente ante la fricción. Retener el impulso automático para que la madurez procese el orgullo y asimile el entorno antes de responder. Sostiene el recorrido de la gracia por el sistema.
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <strong>Habitar la Exhalación (Entrega):</strong> El vaciamiento voluntario del ego, de la necesidad de controlar al otro y de tener siempre la razón. Al exhalar de manera continua, el alma se relaja, permitiendo que el amortiguador de la flexibilidad disipe cualquier tensión.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Inspirado en principios milenarios de sabiduría y salud relacional (Efesios 4:3).</p>
+        </footer>
+    </div>
+
+    <!-- Script para la función del botón interactivo -->
+    <script>
+        function copiarTexto() {
+            const texto = document.getElementById("aforismo").innerText;
+            const boton = document.getElementById("btnCopiar");
+            
+            navigator.clipboard.writeText(texto).then(() => {
+                boton.innerText = "¡Copiado con éxito!";
+                boton.classList.add("copied");
+                
+                setTimeout(() => {
+                    boton.innerText = "Copiar aforismo para compartir";
+                    boton.classList.remove("copied");
+                }, 2000);
+            }).catch(err => {
+                console.error("Error al copiar el texto: ", err);
+            });
+        }
+    </script>
+
+</body>
+</html>

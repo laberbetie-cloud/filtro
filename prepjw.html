@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analizador Automático de Invariantes</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-main: #2c3e50;
+            --primary: #2980b9;
+            --accent-ser: #8e44ad;
+            --accent-hacer: #d35400;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1a252f;
+            margin-bottom: 5px;
+            font-size: 1.8rem;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 25px;
+            font-size: 1rem;
+            font-style: italic;
+        }
+
+        /* Panel de entrada de datos */
+        .io-panel {
+            background: #edf2f7;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border: 2px dashed #cbd5e0;
+        }
+
+        .io-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: #4a5568;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        button, .file-label {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            font-size: 0.9rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:hover, .file-label:hover {
+            background-color: #3498db;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        /* Selector Box */
+        .selector-box {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background-color: #fff;
+            font-size: 1rem;
+            color: var(--text-main);
+            outline: none;
+        }
+
+        /* Sistema de Tarjetas con clase Active */
+        .card {
+            display: none;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .card.active {
+            display: block;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .badge-ser { background-color: var(--accent-ser); }
+        .badge-hacer { background-color: var(--accent-hacer); }
+
+        .section-title {
+            font-weight: bold;
+            margin-top: 15px;
+            color: #34495e;
+            font-size: 0.95rem;
+        }
+
+        .bible-text {
+            font-style: italic;
+            background: #fcf8e3;
+            border-left: 4px solid #f1c40f;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 4px;
+        }
+
+        .highlight-box {
+            background: #ebf5fb;
+            border-left: 4px solid var(--primary);
+            padding: 12px;
+            margin-top: 5px;
+            font-weight: 500;
+            border-radius: 4px;
+        }
+        
+        p { margin: 5px 0; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Analizador de Invariantes Atómicos</h1>
+    <div class="subtitle">Interpretación en Clave Espiritual y Clasificación Estructurada (EOS)</div>
+
+    <!-- PANEL DE CARGA TOTALMENTE AUTOMÁTICA -->
+    <div class="io-panel">
+        <div class="io-title">📥 Cargar Notas en Texto Plano (Crea automáticamente el Menú y Tarjetas)</div>
+        <div class="btn-group">
+            <button onclick="readFromClipboard()">Pegar desde Portapapeles</button>
+            <label for="fileInput" class="file-label">Subir Archivo de Notas (.txt)</label>
+            <input type="file" id="fileInput" accept=".txt" onchange="readFromFile(event)">
+        </div>
+    </div>
+
+    <!-- SELECTOR ASOCIADO A LA FUNCIÓN REQUERIDA -->
+    <div class="selector-box">
+        <label for="questionSelector">Seleccione una pregunta para analizar:</label>
+        <select id="questionSelector" onchange="showAnalysis()">
+            <option value="">-- Seleccione una opción de la lista --</option>
+        </select>
+    </div>
+
+    <!-- CONTENEDOR DE TARJETAS GENERADAS AL VUELO -->
+    <div id="cardsContainer"></div>
+</div>
+
+<script>
+    // FUNCIÓN SOLICITADA POR EL USUARIO (Controla estados mediante la clase .active)
+    function showAnalysis() {
+        const cards = document.querySelectorAll('.card');
+        cards.forEach(card => card.classList.remove('active'));
+        
+        const selectedValue = document.getElementById('questionSelector').value;
+        if (selectedValue) {
+            const activeCard = document.getElementById(selectedValue);
+            if (activeCard) {
+                activeCard.classList.add('active');
+            }
+        }
+    }
+
+    // PROCESADOR INTELIGENTE (Convierte Texto Plano en Objetos e Interfaz Dinámica)
+    function processRawText(text) {
+        const lines = text.split('\n');
+        const questions = [];
+        let currentItem = null;
+
+        lines.forEach(line => {
+            let cleaned = line.trim();
+            if (!cleaned) return;
+
+            // Detectar el inicio de un nuevo bloque por patrón "Pregunta X:" o "Preguntas X-Y:"
+            if (/^Pregunta[s]?\s+\d+/i.test(cleaned)) {
+                if (currentItem) questions.push(currentItem);
+                
+                // Extraer el ID seguro para el HTML (ej: "Preguntas 10-11" -> "q10-11")
+                const matches = cleaned.match(/\d+[\-\d]*/);
+                const idStr = matches ? 'q' + matches[0] : 'q_' + Math.random().toString(36).substr(2, 5);
+
+                currentItem = {
+                    id: idStr,
+                    title: cleaned,
+                    dimension: '',
+                    badgeClass: 'badge-ser',
+                    bible: '',
+                    pregunta: '',
+                    principio: '',
+                    clave: ''
+                };
+                return;
+            }
+
+            // Si aún no se inicializa un bloque de preguntas, ignorar texto huérfano inicial
+            if (!currentItem) return;
+
+            // Extraer y clasificar la información según prefijos clave
+            if (cleaned.toLowerCase().includes('dimensión eos:')) {
+                currentItem.dimension = cleaned.replace(/.*dimensión eos:/i, '').trim();
+                currentItem.badgeClass = currentItem.dimension.toLowerCase().includes('hacer') ? 'badge-hacer' : 'badge-ser';
+            } 
+            else if (cleaned.toLowerCase().includes('base escritural:')) {
+                currentItem.bible = cleaned.replace(/.*base escritural:/i, '').trim();
+            } 
+            else if (cleaned.toLowerCase().includes('invariante atómico (pregunta):')) {
+                currentItem.pregunta = cleaned.replace(/.*invariante atómico \(pregunta\):/i, '').trim();
+            } 
+            else if (cleaned.toLowerCase().includes('invariante atómico (principio bíblico):')) {
+                currentItem.principio = cleaned.replace(/.*invariante atómico \(principio bíblico\):/i, '').trim();
+            } 
+            else if (cleaned.toLowerCase().includes('clave espiritual (lo eterno):') || cleaned.toLowerCase().includes('clave espiritual:')) {
+                currentItem.clave = cleaned.replace(/.*clave espiritual(\s*\(lo eterno\))?:/i, '').trim();
+            }
+            else {
+                // Si es una línea de continuación sin prefijo, la añade a la última sección procesada
+                if (currentItem.clave) currentItem.clave += ' ' + cleaned;
+                else if (currentItem.principio) currentItem.principio += ' ' + cleaned;
+                else if (currentItem.pregunta) currentItem.pregunta += ' ' + cleaned;
+                else if (currentItem.bible) currentItem.bible += ' ' + cleaned;
+            }
+        });
+
+        if (currentItem) questions.push(currentItem);
+
+        if(questions.length > 0) {
+            renderInterface(questions);
+        } else {
+            alert('No se encontraron bloques estructurados válidos. Revisa el ejemplo de texto.');
+        }
+    }
+
+    // CONSTRUCTOR EXCLUSIVO DEL DOM
+    function renderInterface(elements) {
+        const selector = document.getElementById('questionSelector');
+        const container = document.getElementById('cardsContainer');
+        
+        selector.innerHTML = '<option value="">-- Seleccione una opción de la lista --</option>';
+        container.innerHTML = '';
+
+        elements.forEach(item => {
+            // Generación dinámica del <option>
+            const opt = document.createElement('option');
+            opt.value = item.id;
+            opt.textContent = item.title;
+            selector.appendChild(opt);
+
+            // Generación dinámica de la tarjeta (.card)
+            const card = document.createElement('div');
+card.id = item.id;
+card.className = 'card';
+
+let body = `<span class="badge ${item.badgeClass}">Dimensión EOS: ${item.dimension || 'SER (Espiritualidad)'}</span>`;
+if (item.bible) body += `<div class="section-title">📖 Base Escritural:</div><div class="bible-text">${item.bible}</div>`;
+if (item.pregunta) body += `<div class="section-title">⚛️ Invariante Atómico (Pregunta):</div><p>${item.pregunta}</p> `;
+if (item.principio) body += `<div class="section-title">📜 Invariante Atómico (Principio Bíblico):</div><p>${item.principio}</p> `;
+if (item.clave) body += `<div class="section-title">✨ Clave Espiritual (Lo Eterno):</div><div class="highlight-box">${item.clave}</div>`;
+
+card.innerHTML = body;
+
+container.appendChild(card);
+});
+}
+// CAPTURA DE DATOS EXTERNOS
+async function readFromClipboard() {
+try {
+const text = await navigator.clipboard.readText();
+processRawText(text);
+} catch (err) {
+alert('Por favor, concede permisos para leer el portapapeles.');
+}
+}
+function readFromFile(event) {
+const file = event.target.files[0];
+if (!file) return;
+const reader = new FileReader();
+reader.onload = e => processRawText(e.target.result);
+reader.readAsText(file);
+}
+
+</script>
+</body>
+</html>

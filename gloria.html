@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual de Bolsillo: Lógos vs Rema</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #0d9488;
+            --dark: #1f2937;
+            --light: #f9fafb;
+            --accent: #b45309;
+            --border: #e5e7eb;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f3f4f6;
+            padding: 10px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            border-left: 4px solid var(--secondary);
+            padding-left: 8px;
+        }
+
+        .subtitle {
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .card {
+            background: var(--light);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .badge-logos { background-color: var(--primary); }
+        .badge-rema { background-color: var(--secondary); }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            border: 1px solid var(--border);
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--light);
+            color: var(--primary);
+        }
+
+        ul {
+            list-style-position: inside;
+            margin-left: 5px;
+            margin-bottom: 10px;
+        }
+
+        li {
+            margin-bottom: 5px;
+            font-size: 0.95rem;
+        }
+
+        .atomic {
+            background: #fffbeb;
+            border: 1px solid #fef3c7;
+            color: #92400e;
+            font-style: italic;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .filter-box {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .filter-title {
+            color: #166534;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        .principle-box {
+            background: #fff5f5;
+            border: 1px solid #fee2e2;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .principle-title {
+            color: #991b1b;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 0.8rem;
+            color: #9ca3af;
+            border-top: 1px solid var(--border);
+            padding-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Manual de Bolsillo Espiritual</h1>
+        <p class="subtitle">Lógos, Rema y el Criterio del Discernimiento</p>
+    </header>
+
+    <h2>1. Definición Atómica</h2>
+    <div class="grid-2">
+        <div class="card">
+            <span class="badge badge-logos">LÓGOS</span>
+            <p style="margin-top:5px; font-weight:bold;">Verdad General</p>
+            <p style="font-size:0.85rem; color:#4b5563;">La Palabra escrita, eterna y objetiva de Dios para todos.</p>
+        </div>
+        <div class="card">
+            <span class="badge badge-rema">REMA</span>
+            <p style="margin-top:5px; font-weight:bold;">Dirección Particular</p>
+            <p style="font-size:0.85rem; color:#4b5563;">La Palabra viva, hablada y oportuna para tu "hoy".</p>
+        </div>
+    </div>
+
+    <h2>2. Comparativa Práctica</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Dimensión</th>
+                <th>El Lógos</th>
+                <th>El Rema</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Analogía</strong></td>
+                <td>La farmacia completa.</td>
+                <td>La receta médica exacta de hoy.</td>
+            </tr>
+            <tr>
+                <td><strong>Acción</strong></td>
+                <td>El mapa de la ruta.</td>
+                <td>La señal de "gire aquí".</td>
+            </tr>
+            <tr>
+                <td><strong>En Crisis</strong></td>
+                <td>El arsenal militar.</td>
+                <td>La espada en mano combatiendo.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>3. Filtros contra el Ego (Deseo vs Rema)</h2>
+    <p class="subtitle" style="margin-bottom: 10px;">Pasa toda impresión interna por estos 4 filtros:</p>
+    
+    <div class="filter-box">
+        <p class="filter-title">1. Inerrancia (La Escritura)</p>
+        <p style="font-size:0.9rem;">El Rema jamás contradice al Lógos. Dios no se contradice.</p>
+    </div>
+    <div class="filter-box">
+        <p class="filter-title">2. Carácter (La Cruz)</p>
+        <p style="font-size:0.9rem;">El Rema produce paz y quebranta el orgullo. El deseo produce prisa y ansiedad.</p>
+    </div>
+    <div class="filter-box">
+        <p class="filter-title">3. Consejo (La Comunidad)</p>
+        <p style="font-size:0.9rem;">El deseo se esconde por miedo; el Rema resiste la luz del consejo sabio.</p>
+    </div>
+    <div class="filter-box">
+        <p class="filter-title">4. Providencia (Las Puertas)</p>
+        <p style="font-size:0.9rem;">El deseo fuerza y manipula situaciones; el Rema camina por puertas que Dios abre.</p>
+    </div>
+
+    <h2>4. Sistema bajo Presión (3 Preguntas)</h2>
+    <p class="subtitle" style="margin-bottom: 10px;">Para aplicar la regla rectora: <em>"Hacer todo para la gloria de Dios"</em>.</p>
+    <ul>
+        <li><strong>¿Es Lícito?</strong> (Integridad: ¿Viola la verdad o el amor?)</li>
+        <li><strong>¿Es mi mejor esfuerzo?</strong> (Excelencia: ¿Lo hago con diligencia o queja?)</li>
+        <li><strong>¿Quién se lleva el crédito?</strong> (Motivación: ¿Es para mi orgullo o para reflejar a Dios?)</li>
+    </ul>
+
+    <h2>5. Principios Absolutos del Reino y de la Fe</h2>
+    
+    <div class="principle-box">
+        <p class="principle-title">El Principio de la Decisión Eterna (Juan 3:36)</p>
+        <p style="font-size:0.9rem; font-style: italic; margin-bottom: 5px;">"El que cree en el Hijo tiene vida eterna; pero el que rehúsa creer en el Hijo no verá la vida, sino que la ira de Dios está sobre él."</p>
+        <p style="font-size:0.85rem; color:#4b5563;"><strong>Aplicación:</strong> No hay terreno neutral ante Cristo. Creer no es un asentimiento intelectual, es sumisión total de la vida. La urgencia del evangelio radica en la condición presente del hombre sin Él.</p>
+    </div>
+
+    <div class="principle-box" style="background: #f0fdfa; border: 1px solid #ccfbf1;">
+        <p class="principle-title" style="color: #115e59;">La Llave de Entrada al Reino (Mateo 5:3)</p>
+        <p style="font-size:0.9rem; font-style: italic; margin-bottom: 5px;">"Bienaventurados los pobres en espíritu, porque de ellos es el reino de los cielos."</p>
+        <p style="font-size:0.85rem; color:#4b5563;"><strong>Aplicación:</strong> Ser "pobre en espíritu" significa reconocer tu total bancarrota espiritual ante Dios. El Reino no se gana por mérito; se hereda cuando admites que no tienes nada que ofrecer y que necesitas gracia absoluta.</p>
+    </div>
+
+    <h2>6. Invariantes para la Memoria</h2>
+    <div class="atomic">"El deseo busca mi voluntad en el Cielo; el rema busca la voluntad del Cielo en mí."</div>
+    <div class="atomic">"Impresión no es dirección. Dios guía con paz; el enemigo empuja con prisa."</div>
+    <div class="atomic">"La pobreza de espíritu vacía el corazón del 'yo' para que el Reino pueda llenarlo."</div>
+    <div class="atomic">"El lógos absoluto de Juan 3:36 nos recuerda que nuestra postura ante el Hijo define nuestra eternidad hoy."</div>
+
+    <footer>
+        <p>Guarda este archivo en tu dispositivo para consultarlo bajo presión.</p>
+    </footer>
+</div>
+
+</body>
+</html>

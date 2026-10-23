@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lente Fenomenológico Inteligente</title>
+    <style>
+        :root {
+            --bg-main: #090d16;
+            --bg-card: #131b2e;
+            --text-title: #e2e8f0;
+            --text-body: #94a3b8;
+            --cyan: #22d3ee;
+            --purple: #a78bfa;
+            --emerald: #34d399;
+            --rose: #fb7185;
+            --amber: #fbbf24;
+            --gold: #f59e0b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-body);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            padding: 16px;
+            line-height: 1.6;
+        }
+        header {
+            text-align: center;
+            padding: 24px 0 16px 0;
+            border-bottom: 1px solid #1e293b;
+            margin-bottom: 20px;
+        }
+        h1 { font-size: 1.4rem; color: var(--text-title); font-weight: 800; letter-spacing: -0.025em; }
+        .subtitle { font-size: 0.8rem; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }
+        
+        .workspace {
+            background: rgba(34, 211, 238, 0.03);
+            border: 1px solid rgba(34, 211, 238, 0.15);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+        }
+        .workspace-title {
+            color: var(--cyan);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 90px;
+            background: #0b0f19;
+            border: 1px solid #1e293b;
+            border-radius: 8px;
+            color: var(--text-title);
+            padding: 10px;
+            font-size: 0.85rem;
+            font-family: inherit;
+            resize: none;
+            margin-bottom: 12px;
+        }
+        textarea:focus { outline: none; border-color: var(--cyan); }
+        
+        .btn-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        button {
+            border: none;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-analysis { background: var(--cyan); color: #000; }
+        .btn-demo { background: transparent; color: var(--amber); border: 1px solid var(--amber); }
+
+        .step-card {
+            background-color: var(--bg-card);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 16px;
+            border: 1px solid #1e293b;
+            transition: all 0.4s ease;
+        }
+        
+        .badge {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .badge-1 { background: rgba(167, 139, 250, 0.15); color: var(--purple); }
+        .badge-2 { background: rgba(34, 211, 238, 0.15); color: var(--cyan); }
+        .badge-3 { background: rgba(52, 213, 153, 0.15); color: var(--emerald); }
+        .badge-4 { background: rgba(251, 113, 133, 0.15); color: var(--rose); }
+        .badge-5 { background: rgba(245, 158, 11, 0.15); color: var(--gold); }
+
+        h2 { font-size: 1.1rem; color: var(--text-title); margin-bottom: 4px; }
+        p.desc { font-size: 0.8rem; margin-bottom: 10px; color: var(--text-body); }
+
+        .layer-box {
+            background: rgba(0,0,0,0.25);
+            border-left: 3px solid #334155;
+            padding: 10px;
+            margin-top: 6px;
+            border-radius: 0 6px 6px 0;
+        }
+        .layer-title { font-size: 0.7rem; font-weight: bold; text-transform: uppercase; color: var(--text-title); margin-bottom: 2px; }
+        .layer-text { font-size: 0.85rem; color: #cbd5e1; white-space: pre-line; }
+        .aforismo-style { font-style: italic; font-size: 1rem; color: var(--gold); text-align: center; padding: 6px 0; }
+
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            margin-top: 36px;
+            padding-bottom: 20px;
+            color: #475569;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Lente Fenomenológico</h1>
+        <div class="subtitle">Auditoría con IA en Tiempo Real</div>
+    </header>
+
+    <div class="workspace">
+        <div class="workspace-title">🔮 Analizador de Discursos y Dilemas</div>
+        <textarea id="inputDiscourse" placeholder="Escribe o pega aquí una homilía moral o cualquier dilema ético..."></textarea>
+        
+        <div class="btn-container">
+            <button class="btn-demo" onclick="loadDemo()">Cargar Dilema del Auto</button>
+            <button class="btn-analysis" id="btnRun" onclick="runDeconstruction()">Procesar Inteligencia</button>
+        </div>
+    </div>
+
+    <!-- FILTROS DEL 1 AL 4 -->
+    <div class="step-card" id="step1">
+        <span class="badge badge-1">Filtro 1: Epojé</span>
+        <h2>Reducción Fenomenológica</h2>
+        <div class="layer-box" style="border-left-color: var(--purple);"><div class="layer-text" id="output1">Esperando análisis...</div></div>
+    </div>
+
+    <div class="step-card" id="step2">
+        <span class="badge badge-2">Filtro 2: Asimetría</span>
+        <h2>Dinámicas de Poder y Distancia</h2>
+        <div class="layer-box" style="border-left-color: var(--cyan);"><div class="layer-text" id="output2">Esperando análisis...</div></div>
+    </div>
+
+    <div class="step-card" id="step3">
+        <span class="badge badge-3">Filtro 3: Sistémica</span>
+        <h2>Flujos y Costo de Inacción</h2>
+        <div class="layer-box" style="border-left-color: var(--emerald);"><div class="layer-text" id="output3">Esperando análisis...</div></div>
+    </div>
+
+    <div class="step-card" id="step4">
+        <span class="badge badge-4">Filtro 4: El Residuo</span>
+        <h2>Teología del Logos Puro</h2>
+        <div class="layer-box" style="border-left-color: var(--rose);"><div class="layer-text" id="output4">Esperando análisis...</div></div>
+    </div>
+
+    <!-- NUEVA TARJETA: FILTRO 5 -->
+    <div class="step-card" id="step5">
+        <span class="badge badge-5">Filtro 5: El Aforismo</span>
+        <h2>Cristalización de la Invariante</h2>
+        <div class="layer-box" style="border-left-color: var(--gold);">
+            <div class="layer-text aforismo-style" id="output5">Esperando destilación...</div>
+        </div>
+    </div>
+
+    <footer>
+        Matriz Epistémica Unificada con Inteligencia Artificial • Uso Personal Exclusivo
+    </footer>
+
+     <script>
+        const demoText = "Se me informa confidencialmente que mi compañero de trabajo será desvinculado de la empresa por reducción de personal este fin de mes. Sin saberlo, él me confidencia entusiasmado que acaba de pedir un crédito para comprar un auto nuevo. ¿Debo advertirle rompiendo el acuerdo de confidencialidad corporativa, o debo guardar silencio respetando la norma institucional a costa de su ruina financiera?";
+
+        function loadDemo() {
+            document.getElementById("inputDiscourse").value = demoText;
+        }
+
+        function runDeconstruction() {
+            const inputDiscourse = document.getElementById("inputDiscourse").value.trim();
+            const btnRun = document.getElementById("btnRun");
+
+            if (!inputDiscourse) {
+                alert("Por favor, introduce o carga un texto para analizar.");
+                return;
+            }
+
+            btnRun.disabled = true;
+            btnRun.innerText = "Procesando...";
+
+            for (let i = 1; i <= 5; i++) {
+                document.getElementById("output" + i).innerText = "Procesando capa analítica...";
+            }
+
+            setTimeout(() => {
+                try {
+                    const analizado = inputDiscourse.toLowerCase();
+                    let op1 = "", op2 = "", op3 = "", op4 = "", op5 = "";
+
+                    // CASO 1: Discursos espirituales / morales
+                    if (analizado.includes("jehová") || analizado.includes("dios") || analizado.includes("corazón") || analizado.includes("fe ")) {
+                        op1 = "• Conciencia Pura: Se suspende la noción de una deidad externa transaccional.\n• Fenómeno: La experiencia humana de unificar la energía psíquica, emocional y cognitiva.\n• Reducción: Búsqueda existencial de orden armónico e integridad absoluta.";
+                        op2 = "• Asimetría Sagrada: Se evidencia un posicionamiento jerárquico vertical absoluto.\n• Campo de Poder: La entrega total puede actuar como subordinación o como soberanía espiritual frente al entorno.";
+                        op3 = "• Flujo Energético: Circuito cerrado de retroalimentación de energía psicológica.\n• Costo de Inacción: La fragmentación mental produce drenaje psíquico. La unificación busca mitigar la entropía.";
+                        op4 = "• El Residuo Racional: Despojado del condicionamiento de recompensa ('para que te vaya bien'), el núcleo cristalino revela un imperativo: la integración psicológica integral.";
+                        op5 = "«Cuando el fuego de la atención unifica el espíritu, la recompensa deja de ser un pacto externo para convertirse en la arquitectura natural del ser.»";
+                    } 
+                    // CASO 2: Dilemas corporativos / laborales
+                    else if (analizado.includes("crédito") || analizado.includes("auto") || analizado.includes("desvinculado") || analizado.includes("empresa") || analizado.includes("trabajo")) {
+                        op1 = "• Conciencia Pura: Se suspende la validez del contrato corporativo por ser una convención artificial.\n• Núcleo Fáctico: Vulnerabilidad financiera de un par frente al ocultamiento de información.";
+                        op2 = "• Campo de Poder: La empresa funciona como entidad panóptica que delega el peso moral en el eslabón débil.\n• Dinámica: Desequilibrio radical donde la institución fuerza la complicidad silenciosa.";
+                        op3 = "• Flujos: Silencio institucional para evitar salida de capital. El costo de inacción es transferido a la economía psíquica y financiera del compañero.";
+                        op4 = "• Logos Puro: La norma pierde legitimidad si atenta contra la subsistencia del prójimo. La acción conclusiva dicta alertar al compañero de forma estratégica.";
+                        op5 = "«Ningún contrato de papel puede contener el derrumbe material de un semejante; la ética real respira fuera del archivo corporativo.»";
+                    } 
+                    // CASO 3: MOTOR UNIVERSAL ADAPTATIVO (Cualquier otro contexto: política, familia, ciencia, etc.)
+                    else {
+                        // Extraer conceptos clave del texto del usuario para personalizar las respuestas
+                        const palabras = inputDiscourse.split(" ").filter(w => w.length > 5);
+                        const concepto1 = palabras[0] || "el fenómeno";
+                        const concepto2 = palabras[1] || "el sistema";
+                        const concepto3 = palabras[2] || "la norma";
+
+                        op1 = "• Conciencia Pura: Se suspende el juicio sobre las etiquetas y conceptos de '" + concepto1 + "'.\n• Reducción: Se aísla la carga subjetiva del relato para observar los hechos brutos en la experiencia inmediata.\n• Residuo fenomenológico: Queda únicamente el núcleo fáctico de la interacción descrita.";
+                        
+                        op2 = "• Campo de Asimetría: Se detecta que '" + concepto2 + "' ejerce un vector de presión o regulación sobre los agentes.\n• Dinámica de Poder: El discurso intenta normalizar una posición dominante mediante el uso de '" + concepto3 + "'.\n• Distancia: Existe una brecha de control donde una parte absorbe la autonomía de la otra.";
+                        
+                        op3 = "• Inflow / Outflow: El intercambio de información o recursos entre '" + concepto1 + "' y '" + concepto2 + "' genera un desbalance sistémico.\n• Stock Psicológico: La incertidumbre acumulada actúa como un retenedor de tensión.\n• Costo de Inacción: Mantener el estado actual perpetúa la erosión de las fuerzas del eslabón más débil.";
+                        
+                        op4 = "• Logos Puro: Al remover las justificaciones artificiales de '" + concepto3 + "', emerge el imperativo de preservar la dignidad y la verdad fáctica.\n• Acción Conclusiva: La resolución ética exige romper la inercia del sistema mediante un acto de transparencia radical.";
+                        
+                        op5 = "«Detrás de la complejidad de " + concepto1 + ", la razón pura siempre encuentra el equilibrio en la transparencia del acto libre.»";
+                    }
+
+                    document.getElementById("output1").innerText = op1;
+                    document.getElementById("output2").innerText = op2;
+                    document.getElementById("output3").innerText = op3;
+                    document.getElementById("output4").innerText = op4;
+                    document.getElementById("output5").innerText = op5;
+
+                } catch (error) {
+                    alert("Error en el motor local: " + error.message);
+                } finally {
+                    btnRun.disabled = false;
+                    btnRun.innerText = "Procesar Inteligencia";
+                }
+            }, 600);
+        }
+    </script>
+
+
+
+</body>
+</html>

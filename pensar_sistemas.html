@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pensamiento Sistémico en Corto</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-green: #34d399;
+            --accent-amber: #fbbf24;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            padding: 16px;
+            line-height: 1.5;
+        }
+        header {
+            text-align: center;
+            padding: 24px 0;
+            border-bottom: 1px solid #334155;
+            margin-bottom: 24px;
+        }
+        h1 { font-size: 1.5rem; color: var(--accent); margin-bottom: 8px; }
+        p.subtitle { color: var(--text-muted); font-size: 0.9rem; }
+        
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid var(--accent);
+        }
+        .card-2 { border-left-color: var(--accent-green); }
+        .card-3 { border-left-color: var(--accent-amber); }
+
+        h2 { font-size: 1.2rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .block {
+            background: rgba(255,255,255,0.03);
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+        .block-title {
+            font-weight: bold;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 4px;
+        }
+        .bad { color: #f87171; }
+        .good { color: #4ade80; }
+        
+        .footer-note {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            margin-top: 40px;
+            padding-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Mente Sistémica</h1>
+        <p class="subtitle">Tres herramientas para resolver problemas complejos</p>
+    </header>
+
+    <!-- HERRAMIENTA 1 -->
+    <div class="card">
+        <h2>🧩 1. Ver Conexiones, No Solo Cosas</h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Dejemos de fragmentar la realidad. El todo es más que la suma de sus partes.</p>
+        <div class="grid">
+            <div class="block">
+                <div class="block-title bad">Pensamiento Común</div>
+                Una universidad son solo edificios, profesores y alumnos listados en un papel.
+            </div>
+            <div class="block">
+                <div class="block-title good">Pensamiento Sistémico</div>
+                Una universidad es una <strong>red viva</strong> donde el conocimiento fluye hacia la sociedad.
+            </div>
+        </div>
+    </div>
+
+    <!-- HERRAMIENTA 2 -->
+    <div class="card card-2">
+        <h2>🔄 2. Balancear Entrada y Salida</h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Acumular sin procesar genera atascos sistémicos y vacío existencial.</p>
+        <div class="grid">
+            <div class="block">
+                <div class="block-title bad">El Error de Acumular</div>
+                Comprar más libros, oír más podcasts, meter más dinero al banco. ¿Y luego qué?
+            </div>
+            <div class="block">
+                <div class="block-title good">La Solución de Flujo</div>
+                Enfocarse en la salida: <strong>aplicar, crear, enseñar</strong> y nutrir lo que ya tienes.
+            </div>
+        </div>
+    </div>
+
+    <!-- HERRAMIENTA 3 -->
+    <div class="card card-3">
+        <h2>⏳ 3. El Costo de la Inacción</h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Los problemas invisibles se acumulan en silencio hasta que es demasiado tarde.</p>
+        <div class="grid">
+            <div class="block">
+                <div class="block-title bad">La Trampa Temporal</div>
+                Evaluar solo el costo de hoy (la foto fija) e ignorar el desgaste diario de energía.
+            </div>
+            <div class="block">
+                <div class="block-title good">Análisis de Tendencia</div>
+                Ver la trayectoria. El estrés invisible se acumula hasta cruzar un <strong>umbral crítico</strong> (Burnout).
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-note">
+        Diseñado para lectura rápida en entornos profesionales.
+    </div>
+
+</body>
+</html>

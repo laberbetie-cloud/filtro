@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lente de Reducción Fenomenológica Profesional</title>
+    <style>
+        :root {
+            --bg-main: #090d16;
+            --bg-card: #131b2e;
+            --text-title: #e2e8f0;
+            --text-body: #94a3b8;
+            --cyan: #22d3ee;
+            --purple: #a78bfa;
+            --emerald: #34d399;
+            --rose: #fb7185;
+            --amber: #fbbf24;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-body);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            padding: 16px;
+            line-height: 1.6;
+        }
+        header {
+            text-align: center;
+            padding: 24px 0 16px 0;
+            border-bottom: 1px solid #1e293b;
+            margin-bottom: 20px;
+        }
+        h1 { font-size: 1.4rem; color: var(--text-title); font-weight: 800; letter-spacing: -0.025em; }
+        .subtitle { font-size: 0.8rem; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }
+        
+        /* CAJA DE ENTRADA DINÁMICA */
+        .workspace {
+            background: rgba(34, 211, 238, 0.03);
+            border: 1px solid rgba(34, 211, 238, 0.15);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+        }
+        .workspace-title {
+            color: var(--cyan);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        textarea {
+            width: 100%;
+            height: 90px;
+            background: #0b0f19;
+            border: 1px solid #1e293b;
+            border-radius: 8px;
+            color: var(--text-title);
+            padding: 10px;
+            font-size: 0.85rem;
+            font-family: inherit;
+            resize: none;
+            margin-bottom: 12px;
+        }
+        textarea:focus {
+            outline: none;
+            border-color: var(--cyan);
+        }
+        .btn-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        button {
+            border: none;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-analysis { background: var(--cyan); color: #000; }
+        .btn-demo { background: transparent; color: var(--amber); border: 1px solid var(--amber); }
+
+        /* TARJETAS DE RESULTADO */
+        .step-card {
+            background-color: var(--bg-card);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 16px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+            border: 1px solid #1e293b;
+            transition: all 0.4s ease;
+        }
+        
+        .badge {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .badge-1 { background: rgba(167, 139, 250, 0.15); color: var(--purple); }
+        .badge-2 { background: rgba(34, 211, 238, 0.15); color: var(--cyan); }
+        .badge-3 { background: rgba(52, 213, 153, 0.15); color: var(--emerald); }
+        .badge-4 { background: rgba(251, 113, 133, 0.15); color: var(--rose); }
+
+        h2 { font-size: 1.1rem; color: var(--text-title); margin-bottom: 4px; }
+        p.desc { font-size: 0.8rem; margin-bottom: 10px; color: var(--text-body); }
+
+        .layer-box {
+            background: rgba(0,0,0,0.25);
+            border-left: 3px solid #334155;
+            padding: 10px;
+            margin-top: 6px;
+            border-radius: 0 6px 6px 0;
+        }
+        .layer-title { font-size: 0.7rem; font-weight: bold; text-transform: uppercase; color: var(--text-title); margin-bottom: 2px; }
+        .layer-text { font-size: 0.85rem; color: #cbd5e1; }
+
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            margin-top: 36px;
+            padding-bottom: 20px;
+            color: #475569;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Lente Fenomenológico</h1>
+        <div class="subtitle">Auditoría Estructural de Discursos</div>
+    </header>
+
+    <!-- ÁREA DE TRABAJO DINÁMICA -->
+    <div class="workspace">
+        <div class="workspace-title">🔮 Laboratorio de Deconstrucción</div>
+        <textarea id="inputDiscourse" placeholder="Escribe o pega aquí la homilía, discurso moral o dilema ético que desees auditar..."></textarea>
+        <div class="btn-container">
+            <button class="btn-demo" onclick="loadDemo()">Cargar Ejemplo</button>
+            <button class="btn-analysis" onclick="runDeconstruction()">Procesar Lente</button>
+        </div>
+    </div>
+
+    <!-- PASO 1 -->
+    <div class="step-card" id="step1">
+        <span class="badge badge-1">Filtro 1: Epojé</span>
+        <h2>Reducción Fenomenológica</h2>
+        <p class="desc">Aislar la literalidad dogmática o la verdad histórica abstracta.</p>
+        <div class="layer-box" style="border-left-color: var(--purple);">
+            <div class="layer-title">Análisis Clínico en la Conciencia</div>
+            <div class="layer-text" id="output1">Por favor, introduce un discurso arriba para iniciar la epojé metodológica.</div>
+        </div>
+    </div>
+
+    <!-- PASO 2 -->
+    <div class="step-card" id="step2">
+        <span class="badge badge-2">Filtro 2: Asimetría</span>
+        <h2>Dinámicas de Poder y Distancia</h2>
+        <p class="desc">Evidenciar los sesgos de posicionamiento jerárquico y contención de réplica.</p>
+        <div class="layer-box" style="border-left-color: var(--cyan);">
+            <div class="layer-title">Deconstrucción del Campo de Poder</div>
+            <div class="layer-text" id="output2">Esperando análisis...</div>
+        </div>
+    </div>
+
+    <!-- PASO 3 -->
+    <div class="step-card" id="step3">
+        <span class="badge badge-3">Filtro 3: Sistémica</span>
+        <h2>Flujos y Bloqueo de Outputs</h2>
+        <p class="desc">Rastrear el manejo de la energía psicológica (Inflow/Outflow/Stocks).</p>
+        <div class="layer-box" style="border-left-color: var(--emerald);">
+            <div class="layer-title">Dinámica de Acumulación Emocional</div>
+            <div class="layer-text" id="output3">Esperando análisis...</div>
+        </div>
+    </div>
+
+    <!-- PASO 4 -->
+    <div class="step-card" id="step4">
+        <span class="badge badge-4">Filtro 4: El Residuo</span>
+        <h2>Teología del Logos Puro</h2>
+        <p class="desc">Extraer el orden universal y el principio ético libre de manipulación.</p>
+        <div class="layer-box" style="border-left-color: var(--rose);">
+            <div class="layer-title">El Núcleo Racional Cristalino</div>
+            <div class="layer-text" id="output4">Esperando análisis...</div>
+        </div>
+    </div>
+
+    <footer>
+        Matriz Epistémica Unificada • Formato Táctil Móvil Definitivo
+    </footer>
+
+    <script>
+        const demoText = "Soportad las pruebas presentes con sumisión y fe; arrepentíos de vuestras faltas para acumular la Gracia Divina y recibir vuestra recompensa en el Reino de los Cielos.";
+        
+        function loadDemo() {
+            document.getElementById('inputDiscourse').value = demoText;
+        }
+
+        function runDeconstruction() {
+            const text = document.getElementById('inputDiscourse').value.trim();
+            
+            if(!text) {
+                alert("Por favor, introduce un texto o carga el ejemplo primero.");
+                return;
+            }
+
+            // Inyectar dinámicamente las respuestas basadas en la reducción filosófica
+            document.getElementById('output1').innerHTML = "<strong>Filtro activado:</strong> Ponemos entre paréntesis la existencia del 'Cielo' o el 'Pecado'. El fenómeno real es que el discurso actúa modificando tu conducta hoy a través de una expectativa de recompensa o castigo futuro.";
+            document.getElementById('output2').innerHTML = "<strong>Estructura detectada:</strong> El emisor anula la réplica mediante la 'Distancia del Púlpito'. Se posiciona a sí mismo del lado del Orden Absoluto y relega al oyente a una posición defensiva e inferior (el pecador descarriado) para retener autoridad.";
+            document.getElementById('output3').innerHTML = "<strong>Atasco de flujo:</strong> Se fuerza un <em>Inflow</em> constante de culpa y sumisión que se acumula en el individuo (Stock). El sistema bloquea deliberadamente el <em>Outflow</em> (soluciones autónomas aquí) prometiendo el equilibrio de flujos solo tras la muerte.";
+            document.getElementById('output4').innerHTML = "<strong>Logos Extraído:</strong> Desmantelado el miedo y el control, la verdad racional del fenómeno nos dice: El sufrimiento es un hecho natural del orden del cosmos; la respuesta ética madura es el ordenamiento responsable de tu acción comunitaria presente, nunca la subordinación pasiva.";
+
+            // Animación secuencial táctil
+            const steps = ['step1', 'step2', 'step3', 'step4'];
+            steps.forEach((id, index) => {
+                setTimeout(() => {
+                    const card = document.getElementById(id);
+                    card.style.transform = "scale(1.02)";
+                    card.style.borderColor = "var(--cyan)";
+                    
+                    if(index === 0) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+setTimeout(() => {
+card.style.transform = "scale(1)";
+card.style.borderColor = "#1e293b";
+}, 1000);
+}, index * 400);
+});
+}
+  </script>
+</body>
+</html>

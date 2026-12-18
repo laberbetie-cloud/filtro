@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visor Dinámico v2.0: Biblioteca Fenomenológica</title>
+    <style>
+        :root {
+            --primary: #1e293b;
+            --secondary: #0f172a;
+            --accent: #2563eb;
+            --text: #334155;
+            --bg: #f8fafc;
+            --ser-color: #0d9488;
+            --hacer-color: #ea580c;
+            --mix-color: #7c3aed;
+            --atom-bg: #eef2ff;
+            --atom-border: #4f46e5;
+            --logic-bg: #f0fdf4;
+            --logic-border: #16a34a;
+            --tension-bg: #fef2f2;
+            --tension-border: #dc2626;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            margin: 0;
+            padding: 14px;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            background: white;
+            padding: 24px;
+            border-radius: 14px;
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .app-tag {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #4f46e5;
+            background: #eef2ff;
+            padding: 4px 10px;
+            border-radius: 6px;
+            letter-spacing: 0.03em;
+        }
+
+        .library-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 10px 12px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+        }
+
+        .library-bar select {
+            flex: 1;
+            min-width: 220px;
+            padding: 8px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .btn-tsv {
+            background: #0f172a;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-tsv:hover { background: #334155; }
+
+        .btn-icon {
+            background: #e2e8f0;
+            color: #1e293b;
+            border: none;
+            padding: 8px 11px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-icon:hover { background: #cbd5e1; }
+        .btn-danger { background: #fee2e2; color: #b91c1c; }
+        .btn-danger:hover { background: #fecaca; }
+
+        h1 {
+            color: var(--primary);
+            text-align: center;
+            font-size: 1.65rem;
+            margin: 6px 0;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 20px;
+            font-size: 0.96rem;
+        }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            justify-content: center;
+            margin-bottom: 16px;
+            padding: 10px;
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+
+        .filter-btn {
+            padding: 6px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 9999px;
+            background: white;
+            color: var(--primary);
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .filter-btn:hover, .filter-btn.active-filter {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        .filter-legend {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #475569;
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            padding: 8px 14px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-style: italic;
+        }
+
+        .selector-box { margin-bottom: 20px; }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.92rem;
+        }
+
+        .selector-box select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            background-color: white;
+            font-size: 0.96rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        .card {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 20px;
+            background-color: #ffffff;
+            display: none;
+            margin-bottom: 18px;
+        }
+
+        .card.active { display: block; animation: fadeIn 0.25s ease; }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 12px;
+        }
+
+        .badge-general { background-color: #e0f2fe; color: #0369a1; }
+        .badge-ser { background-color: #ccfbf1; color: var(--ser-color); }
+        .badge-hacer { background-color: #ffedd5; color: var(--hacer-color); }
+        .badge-mix { background-color: #ede9fe; color: var(--mix-color); }
+
+        .section-title {
+            font-weight: 700;
+            color: var(--secondary);
+            margin-top: 16px;
+            margin-bottom: 6px;
+            font-size: 1rem;
+        }
+
+        .epoje-box {
+            background-color: #f8fafc;
+            border-left: 4px solid #64748b;
+            padding: 13px;
+            margin: 8px 0;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.94rem;
+        }
+
+        .noesis-box {
+            background-color: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 13px;
+            margin: 8px 0;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.94rem;
+        }
+
+        .variation-box {
+            background-color: #f3e8ff;
+            border-left: 4px solid #9333ea;
+            padding: 13px;
+            margin: 8px 0;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.94rem;
+        }
+
+        .tension-box {
+            background-color: var(--tension-bg);
+            border-left: 4px solid var(--tension-border);
+            padding: 13px;
+            margin: 8px 0;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.94rem;
+        }
+
+        .logic-box {
+            background-color: var(--logic-bg);
+            border-left: 4px solid var(--logic-border);
+            padding: 13px;
+            margin: 8px 0;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.94rem;
+        }
+
+        .formula {
+            display: inline-block;
+            background: #dcfce7;
+            color: #14532d;
+            font-family: "Fira Code", Consolas, monospace;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.86rem;
+        }
+
+        .atom-box {
+            background-color: var(--atom-bg);
+            border-left: 4px solid var(--atom-border);
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .aphorism {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #1e1b4b;
+            margin: 0 0 6px 0;
+        }
+
+        .aphorism-variant {
+            font-size: 0.9rem;
+            font-style: italic;
+            color: #4338ca;
+            margin: 0;
+        }
+
+        .spiritual-box {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border-left: 4px solid #d97706;
+            padding: 14px;
+            margin: 14px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .spiritual-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 7px;
+        }
+
+        .spiritual-item {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 8px 11px;
+            border-radius: 6px;
+            font-size: 0.92rem;
+        }
+
+        .spiritual-item strong { color: #92400e; }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 16px;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            padding: 10px 16px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            flex: 1;
+            max-width: 160px;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.72);
+            z-index: 1000;
+            padding: 16px;
+            overflow-y: auto;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            width: 100%;
+            max-width: 780px;
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.25);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .modal-header h2 { margin: 0; font-size: 1.2rem; color: var(--primary); }
+
+        textarea {
+            width: 100%;
+            height: 230px;
+            padding: 12px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: "Fira Code", Consolas, monospace;
+            font-size: 0.82rem;
+            resize: vertical;
+            margin-bottom: 12px;
+        }
+
+        .modal-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: flex-end;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #1e293b;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer {
+            margin-top: 28px;
+            text-align: center;
+            font-size: 0.82rem;
+            color: #94a3b8;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="top-bar">
+        <span class="app-tag">BIBLIOTECA FENOMENOLÓGICA TSV v2.0</span>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn-icon" onclick="exportLibrary()">💾 Respaldar</button>
+            <button class="btn-icon" onclick="document.getElementById('importFile').click()">📂 Restaurar</button>
+            <input type="file" id="importFile" accept=".json" style="display:none" onchange="importLibrary(event)">
+            <button class="btn-tsv" onclick="openModal(true)">➕ Nuevo Estudio TSV</button>
+        </div>
+    </div>
+
+    <div class="library-bar">
+        <span style="font-size:0.86rem; font-weight:700; color:#1e293b;">📚 Estudio guardado:</span>
+        <select id="librarySelector" onchange="switchStudy()"></select>
+        <button class="btn-icon" onclick="openModal(false)" title="Ver o editar TSV actual">✏️ Ver TSV</button>
+        <button class="btn-icon btn-danger" onclick="deleteCurrentStudy()" title="Eliminar estudio actual">🗑️</button>
+    </div>
+
+    <h1 id="studyTitle">Título del Estudio</h1>
+    <div class="subtitle" id="studySubtitle">Subtítulo y texto base</div>
+
+    <div class="filter-bar">
+        <button class="filter-btn active-filter" onclick="filterOptions('all', this)">Todos</button>
+        <button class="filter-btn" onclick="filterOptions('general', this)">Protocolo y Síntesis</button>
+        <button class="filter-btn" onclick="filterOptions('ser', this)">Dimensión: SER</button>
+        <button class="filter-btn" onclick="filterOptions('hacer', this)">Dimensión: HACER</button>
+        <button class="filter-btn" onclick="filterOptions('mix', this)">Dimensión: SER / HACER</button>
+    </div>
+<div id="filterLegend" class="filter-legend">
+        🧭 <strong>Visión Integral:</strong> Articula la raíz interior (SER) con la praxis ética (HACER) verificada en la realidad.
+    </div>
+
+    <div class="selector-box">
+        <label for="questionSelector">Seleccione un módulo de análisis:</label>
+        <select id="questionSelector" onchange="showAnalysis()"></select>
+    </div>
+
+    <div id="cardsContainer"></div>
+
+    <div class="nav-buttons">
+        <button class="nav-btn" onclick="stepModule(-1)">← Anterior</button>
+        <button class="nav-btn" onclick="stepModule(1)">Siguiente →</button>
+    </div>
+</div>
+
+<footer>
+    Biblioteca Dinámica Híbrida: Fenomenología Husserliana + Invariantes Atómicos
+</footer>
+
+<div class="modal-overlay" id="tsvModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="modalTitle">Agregar Nuevo Estudio TSV</h2>
+            <button class="btn-secondary" onclick="closeModal()">✕</button>
+        </div>
+        <p style="font-size:0.86rem; color:#475569; margin-top:0;">
+            Pega el bloque TSV completo (incluyendo la fila <code>META</code>). Se guardará automáticamente en tu biblioteca sin borrar los anteriores.
+        </p>
+        <textarea id="tsvInput" placeholder="Pega aquí las líneas TSV..."></textarea>
+        <div class="modal-actions">
+            <button class="btn-secondary" onclick="document.getElementById('tsvInput').value=''">Limpiar Cuadro</button>
+            <button class="btn-secondary" onclick="closeModal()">Cancelar</button>
+            <button class="btn-primary" onclick="saveAndRenderTSV()">Guardar y Renderizar</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const SAMPLE_TSV = `META\tMuéstrate Agradecido: ¿Por Qué y Cómo?\t«Sed agradecidos.» — Colosenses 3:15 • Protocolo Híbrido TSV
+general\tAPERTURA: PRINCIPIO ORGANIZADOR\t1. Apertura: Caja «Focus» (Principio Organizador)\tSe suspende la idea de la gratitud como cortesía social automática. El texto base (Col. 3:15) y el recuadro Focus fijan el eje: cultivar y demostrar una actitud agradecida.\t<strong>Noesis:</strong> Conciencia orientada a desarrollar internamente y manifestar externamente el aprecio.<br><strong>Noema:</strong> La gratitud como unidad entre raíz interior (cultivo) y fruto visible (demostración).\t<strong>Accidente:</strong> Idioma o formato impreso.<br><strong>Colapso:</strong> Si queda en emoción privada sin expresión o en gesto vacío sin cultivo interior, pierde su esencia.<br><strong>Metáfora de Alta Densidad:</strong> <em>El Termómetro y el Termostato:</em> La felicidad mide el clima externo; el gozo agradecido regula la temperatura interior desde una fuente fiel.\tSentimiento pasivo o rutina mecánica frente a actitud cultivada y demostrada.\tGratitud Plena (Gp) ⇔ Cultivo Interior (Ci) ∧ Expresión Visible (Ev)\t«La gratitud auténtica es la unidad indivisible entre una mirada entrenada para apreciar y una vida dispuesta a demostrarlo.»\t«Todo don reconocido solo alcanza su plenitud cuando transita de la conciencia a la acción.»\tLa disposición consciente a reconocer el don recibido.\tPasar de la cortesía automática a la práctica deliberada.\tLa gratitud como hábito permanente del alma.`;
+
+const STORAGE_KEY = 'fenomenologia_biblioteca_v2';
+let library = {};
+let activeId = '';
+
+function initLibrary() {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+        try {
+            const parsed = JSON.parse(saved);
+            library = parsed.studies || {};
+            activeId = parsed.activeId || Object.keys(library)[0] || '';
+        } catch (e) {
+            library = {};
+        }
+    }
+
+    const legacy = localStorage.getItem('fenomenologia_tsv_data');
+    if (legacy && Object.keys(library).length === 0) {
+        addTSVToLibrary(legacy, false);
+    }
+
+    if (Object.keys(library).length === 0) {
+        addTSVToLibrary(SAMPLE_TSV, false);
+    }
+
+    updateLibraryDropdown();
+    renderStudy(library[activeId]);
+}
+
+function persistLibrary() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        activeId: activeId,
+        studies: library
+    }));
+}
+
+function extractMetaTitle(raw) {
+    const lines = raw.split(/\r?\n/).filter(l => l.trim() !== '');
+    for (let line of lines) {
+        const cols = line.split('\t');
+        if (cols[0].trim().toUpperCase() === 'META' && cols[1]) {
+            return cols[1].trim();
+        }
+    }
+    return 'Estudio sin título (' + new Date().toLocaleDateString() + ')';
+}
+
+function addTSVToLibrary(raw, shouldPersist = true) {
+    const title = extractMetaTitle(raw);
+    const id = 'study_' + title.toLowerCase().replace(/[^a-z0-9áéíóúñ]+/g, '_').substring(0, 40);
+    library[id] = {
+        id: id,
+        title: title,
+        updatedAt: new Date().toLocaleDateString(),
+        tsv: raw
+    };
+    activeId = id;
+    if (shouldPersist) persistLibrary();
+}
+
+function updateLibraryDropdown() {
+    const sel = document.getElementById('librarySelector');
+    sel.innerHTML = '';
+    Object.values(library).forEach(st => {
+        const opt = document.createElement('option');
+        opt.value = st.id;
+        opt.textContent = `${st.title} (${st.updatedAt})`;
+        if (st.id === activeId) opt.selected = true;
+        sel.appendChild(opt);
+    });
+}
+
+function switchStudy() {
+    const sel = document.getElementById('librarySelector');
+    activeId = sel.value;
+    persistLibrary();
+    renderStudy(library[activeId]);
+}
+
+function openModal(isNew) {
+    const modal = document.getElementById('tsvModal');
+    const input = document.getElementById('tsvInput');
+    const title = document.getElementById('modalTitle');
+    if (isNew) {
+        title.textContent = '➕ Agregar Nuevo Estudio TSV';
+        input.value = '';
+    } else {
+        title.textContent = '✏️ Ver / Editar Estudio Actual';
+        input.value = library[activeId] ? library[activeId].tsv : '';
+    }
+    modal.classList.add('open');
+}
+
+function closeModal() {
+    document.getElementById('tsvModal').classList.remove('open');
+}
+
+function saveAndRenderTSV() {
+    const raw = document.getElementById('tsvInput').value.trim();
+    if (!raw) return;
+    addTSVToLibrary(raw, true);
+    updateLibraryDropdown();
+    renderStudy(library[activeId]);
+    closeModal();
+}
+
+function deleteCurrentStudy() {
+    const keys = Object.keys(library);
+    if (keys.length <= 1) {
+        alert('Debe quedar al menos un estudio en la biblioteca.');
+        return;
+    }
+    if (confirm(`¿Eliminar "${library[activeId].title}" de tu biblioteca?`)) {
+        delete library[activeId];
+        activeId = Object.keys(library)[0];
+        persistLibrary();
+        updateLibraryDropdown();
+        renderStudy(library[activeId]);
+    }
+}
+
+function exportLibrary() {
+    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(library, null, 2));
+    const a = document.createElement('a');
+    a.setAttribute('href', dataStr);
+    a.setAttribute('download', 'biblioteca_fenomenologica_respaldo.json');
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+}
+
+function importLibrary(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        try {
+            const imported = JSON.parse(e.target.result);
+            Object.assign(library, imported);
+            activeId = Object.keys(library)[0];
+            persistLibrary();
+            updateLibraryDropdown();
+            renderStudy(library[activeId]);
+            alert('Biblioteca restaurada correctamente.');
+        } catch (err) {
+            alert('El archivo seleccionado no es un respaldo válido.');
+        }
+    };
+    reader.readAsText(file);
+}
+
+function renderStudy(studyObj) {
+    if (!studyObj) return;
+    const lines = studyObj.tsv.split(/\r?\n/).filter(line => line.trim() !== '');
+    const selector = document.getElementById('questionSelector');
+    const container = document.getElementById('cardsContainer');
+
+    selector.innerHTML = '';
+    container.innerHTML = '';
+
+    let cardIndex = 0;
+
+    lines.forEach(line => {
+        const cols = line.split('\t');
+        if (cols[0].trim().toUpperCase() === 'META') {
+            document.getElementById('studyTitle').textContent = cols[1] || 'Estudio Fenomenológico';
+            document.getElementById('studySubtitle').textContent = cols[2] || '';
+            return;
+        }
+        if (cols.length < 10) return;
+
+        const [cat, badge, title, epoje, noesis, variacion, tension, formula, aforismo, variante, sagrado, transformador, eterno] = cols.map(c => c.trim());
+        const id = 'mod_' + cardIndex;
+        const catNorm = ['general', 'ser', 'hacer', 'mix'].includes(cat.toLowerCase()) ? cat.toLowerCase() : 'general';
+
+        const opt = document.createElement('option');
+        opt.value = id;
+        opt.textContent = title;
+        opt.setAttribute('data-cat', catNorm);
+        selector.appendChild(opt);
+
+        const card = document.createElement('div');
+        card.id = id;
+        card.className = 'card' + (cardIndex === 0 ? ' active' : '');
+
+        let spiritualHTML = '';
+        if (sagrado || transformador || eterno) {
+            spiritualHTML = `<div class="spiritual-box"><div class="spiritual-grid">
+                ${sagrado ? `<div class="spiritual-item"><strong>🕊️ Lo Sagrado:</strong> ${sagrado}</div>` : ''}
+                ${transformador ? `<div class="spiritual-item"><strong>🔥 Lo Transformador:</strong> ${transformador}</div>` : ''}
+                ${eterno ? `<div class="spiritual-item"><strong>♾️ Lo Eterno:</strong> ${eterno}</div>` : ''}
+            </div></div>`;
+        }
+
+        card.innerHTML = `
+            <span class="badge badge-${catNorm}">${badge}</span>
+            <div class="section-title">📖 1. Epojé (Inventario Narrativo / Exegético):</div>
+            <div class="epoje-box">${epoje}</div>
+            <div class="section-title">⚛️ 2. Noesis / Noema y Variación Imaginativa:</div>
+            <div class="noesis-box">${noesis}</div>
+            <div class="variation-box">${variacion}</div>
+            <div class="section-title">⚡ 3. Tensión Central y Formalización Lógica:</div>
+            <div class="tension-box"><strong>Dilema Operativo:</strong> ${tension}</div>
+            <div class="logic-box"><span class="formula">${formula}</span></div>
+            <div class="section-title">💎 4. Reducción Eidética &amp; Invariante Atómico:</div>
+            <div class="atom-box">
+                <p class="aphorism">${aforismo}</p>
+                ${variante ? `<p class="aphorism-variant">${variante}</p>` : ''}
+            </div>
+            ${spiritualHTML}
+        `;
+        container.appendChild(card);
+        cardIndex++;
+    });
+
+    document.querySelectorAll('.filter-btn').forEach((b, i) => b.classList.toggle('active-filter', i === 0));
+}
+
+function showAnalysis() {
+    const cards = document.getElementsByClassName('card');
+    for (let i = 0; i < cards.length; i++) cards[i].classList.remove('active');
+    const selectedValue = document.getElementById('questionSelector').value;
+    if (selectedValue && document.getElementById(selectedValue)) {
+        document.getElementById(selectedValue).classList.add('active');
+    }
+}
+
+function filterOptions(category, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active-filter'));
+    btn.classList.add('active-filter');
+ const legends = {
+        'all': '🧭 <strong>Visión Integral:</strong> Articula la raíz interior (SER) con la praxis ética (HACER) verificada en la realidad.',
+        'general': '🏛️ <strong>Protocolo y Síntesis:</strong> Arquitectura eidética global, fundamentos y cierre operativo del estudio.',
+        'ser': '🌱 <strong>Dimensión SER (Ontología / Carácter):</strong> Forja la identidad, la mirada y los afectos (evita el activismo vacío).',
+        'hacer': '🔨 <strong>Dimensión HACER (Praxis / Ética):</strong> Encarna la verdad en actos y palabras (evita el espiritualismo pasivo).',
+        'mix': '🪨 <strong>Puente SER / HACER (Construir sobre la Roca):</strong> Unidad donde la convicción interior se valida en la obediencia ante la crisis (Mat. 7:24).'
+    };
+    document.getElementById('filterLegend').innerHTML = legends[category] || legends['all'];
+
+
+    const selector = document.getElementById('questionSelector');
+    const options = selector.options;
+    let firstVisible = '';
+
+    for (let j = 0; j < options.length; j++) {
+        const optCat = options[j].getAttribute('data-cat');
+        if (category === 'all' || optCat === category) {
+            options[j].style.display = 'block';
+            if (!firstVisible) firstVisible = options[j].value;
+        } else {
+            options[j].style.display = 'none';
+        }
+    }
+    if (firstVisible) {
+        selector.value = firstVisible;
+        showAnalysis();
+    }
+}
+
+function stepModule(direction) {
+    const selector = document.getElementById('questionSelector');
+    const visibleIndices = [];
+    for (let i = 0; i < selector.options.length; i++) {
+        if (selector.options[i].style.display !== 'none') visibleIndices.push(i);
+    }
+    const currentPos = visibleIndices.indexOf(selector.selectedIndex);
+    if (currentPos !== -1) {
+        const nextPos = (currentPos + direction + visibleIndices.length) % visibleIndices.length;
+        selector.selectedIndex = visibleIndices[nextPos];
+        showAnalysis();
+    }
+}
+
+window.onload = initLibrary;
+</script>
+
+</body>
+</html>

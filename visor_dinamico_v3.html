@@ -510,29 +510,71 @@ const STORAGE_KEY = 'fenomenologia_biblioteca_v2';
 let library = {};
 let activeId = '';
 
-function initLibrary() {
+async function initLibrary() {
+    // 1. Cargar estudios guardados localmente primero
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
         try {
             const parsed = JSON.parse(saved);
             library = parsed.studies || {};
-            activeId = parsed.activeId || Object.keys(library)[0] || '';
+            activeId = parsed.activeId || '';
         } catch (e) {
             library = {};
         }
     }
 
-    const legacy = localStorage.getItem('fenomenologia_tsv_data');
-    if (legacy && Object.keys(library).length === 0) {
-        addTSVToLibrary(legacy, false);
+    // 2. Intentar descargar el archivo maestro desde GitHub Pages (sin caché)
+    let cloudFirstId = '';
+    try {
+        const response = await fetch('estudios_maestro.tsv?t=' + Date.now());
+        if (response.ok) {
+            const masterText = await response.text();
+            cloudFirstId = parseMasterTSV(masterText);
+        }
+    } catch (err) {
+        console.log('Modo offline o local: usando biblioteca del dispositivo.');
     }
 
+    // 3. Si no hay nada en la nube ni en local, cargar ejemplo
     if (Object.keys(library).length === 0) {
-        addTSVToLibrary(SAMPLE_TSV, false);
+        addTSVToLibrary(SAMPLE_TSV, false, 'Ejemplo');
     }
 
+    // Priorizar el primer estudio del archivo maestro en la nube si existe
+    if (cloudFirstId) {
+        activeId = cloudFirstId;
+    } else if (!activeId || !library[activeId]) {
+        activeId = Object.keys(library)[0];
+    }
+
+    persistLibrary();
     updateLibraryDropdown();
     renderStudy(library[activeId]);
+}
+
+function parseMasterTSV(rawMaster) {
+    const lines = rawMaster.split(/\r?\n/);
+    let blocks = [];
+    let currentBlock = [];
+
+    lines.forEach(line => {
+        if (line.trim() === '') return;
+        const cols = line.split('\t');
+        if (cols[0].trim().toUpperCase() === 'META') {
+            if (currentBlock.length > 0) blocks.push(currentBlock.join('\n'));
+            currentBlock = [line];
+        } else if (currentBlock.length > 0) {
+            currentBlock.push(line);
+        }
+    });
+    if (currentBlock.length > 0) blocks.push(currentBlock.join('\n'));
+
+    let firstId = '';
+    blocks.forEach((blockTSV, idx) => {
+        const id = addTSVToLibrary(blockTSV, false, 'Nube');
+        if (idx === 0) firstId = id;
+    });
+    return firstId;
 }
 
 function persistLibrary() {
@@ -553,17 +595,18 @@ function extractMetaTitle(raw) {
     return 'Estudio sin título (' + new Date().toLocaleDateString() + ')';
 }
 
-function addTSVToLibrary(raw, shouldPersist = true) {
+function addTSVToLibrary(raw, shouldPersist = true, sourceTag = 'Local') {
     const title = extractMetaTitle(raw);
-    const id = 'study_' + title.toLowerCase().replace(/[^a-z0-9áéíóúñ]+/g, '_').substring(0, 40);
+    const id = 'study_' + title.toLowerCase().replace(/[^a-z0-9áéíóúñ]+/g, '_').substring(0, 45);
     library[id] = {
         id: id,
         title: title,
-        updatedAt: new Date().toLocaleDateString(),
+        updatedAt: sourceTag,
         tsv: raw
     };
     activeId = id;
     if (shouldPersist) persistLibrary();
+    return id;
 }
 
 function updateLibraryDropdown() {
@@ -572,7 +615,7 @@ function updateLibraryDropdown() {
     Object.values(library).forEach(st => {
         const opt = document.createElement('option');
         opt.value = st.id;
-        opt.textContent = `${st.title} (${st.updatedAt})`;
+        opt.textContent = `${st.title} [${st.updatedAt}]`;
         if (st.id === activeId) opt.selected = true;
         sel.appendChild(opt);
     });
@@ -590,10 +633,10 @@ function openModal(isNew) {
     const input = document.getElementById('tsvInput');
     const title = document.getElementById('modalTitle');
     if (isNew) {
-        title.textContent = '➕ Agregar Nuevo Estudio TSV';
+        title.textContent = '➕ Agregar Estudio Temporal (Local)';
         input.value = '';
     } else {
-        title.textContent = '✏️ Ver / Editar Estudio Actual';
+        title.textContent = '✏️ Ver / Copiar TSV del Estudio Actual';
         input.value = library[activeId] ? library[activeId].tsv : '';
     }
     modal.classList.add('open');
@@ -606,7 +649,7 @@ function closeModal() {
 function saveAndRenderTSV() {
     const raw = document.getElementById('tsvInput').value.trim();
     if (!raw) return;
-    addTSVToLibrary(raw, true);
+    addTSVToLibrary(raw, true, 'Local');
     updateLibraryDropdown();
     renderStudy(library[activeId]);
     closeModal();
@@ -618,7 +661,7 @@ function deleteCurrentStudy() {
         alert('Debe quedar al menos un estudio en la biblioteca.');
         return;
     }
-    if (confirm(`¿Eliminar "${library[activeId].title}" de tu biblioteca?`)) {
+    if (confirm(`¿Eliminar "${library[activeId].title}" de esta vista?`)) {
         delete library[activeId];
         activeId = Object.keys(library)[0];
         persistLibrary();
@@ -708,6 +751,7 @@ function renderStudy(studyObj) {
             <div class="noesis-box">${noesis}</div>
             <div class="variation-box">${variacion}</div>
             <div class="section-title">⚡ 3. Tensión Central y Formalización Lógica:</div>
+            <div class="section-title">⚡ 3. Tensión Central y Formalización Lógica:</div>
             <div class="tension-box"><strong>Dilema Operativo:</strong> ${tension}</div>
             <div class="logic-box"><span class="formula">${formula}</span></div>
             <div class="section-title">💎 4. Reducción Eidética &amp; Invariante Atómico:</div>
@@ -736,15 +780,16 @@ function showAnalysis() {
 function filterOptions(category, btn) {
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active-filter'));
     btn.classList.add('active-filter');
- const legends = {
+
+    const legends = {
         'all': '🧭 <strong>Visión Integral:</strong> Articula la raíz interior (SER) con la praxis ética (HACER) verificada en la realidad.',
         'general': '🏛️ <strong>Protocolo y Síntesis:</strong> Arquitectura eidética global, fundamentos y cierre operativo del estudio.',
         'ser': '🌱 <strong>Dimensión SER (Ontología / Carácter):</strong> Forja la identidad, la mirada y los afectos (evita el activismo vacío).',
         'hacer': '🔨 <strong>Dimensión HACER (Praxis / Ética):</strong> Encarna la verdad en actos y palabras (evita el espiritualismo pasivo).',
         'mix': '🪨 <strong>Puente SER / HACER (Construir sobre la Roca):</strong> Unidad donde la convicción interior se valida en la obediencia ante la crisis (Mat. 7:24).'
     };
-    document.getElementById('filterLegend').innerHTML = legends[category] || legends['all'];
-
+    const legendEl = document.getElementById('filterLegend');
+    if (legendEl) legendEl.innerHTML = legends[category] || legends['all'];
 
     const selector = document.getElementById('questionSelector');
     const options = selector.options;

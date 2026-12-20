@@ -102,14 +102,19 @@
     <label for="studyInput">1. Texto del artículo de estudio (w_E_...):</label>
     <textarea id="studyInput" placeholder="Pega aquí el contenido completo del artículo (con Question 1, párrafos, [Box]...)"></textarea>
 
-    <div class="controls">
+        <div class="controls">
         <button onclick="step1CreateMap()">1. Crear Mapa y Cadena para BLB</button>
         <label class="chk-label">
             <input type="checkbox" id="chkTranslate" checked>
             Traducir textos bíblicos (BLB) al español
         </label>
+        <label class="chk-label">
+            <input type="checkbox" id="chkIncludePrompt" checked>
+            Incluir Prompt Maestro v2.1 al copiar
+        </label>
         <button class="secondary" onclick="step2PairAndCopy()">2. Parear Versículos y Copiar Cuestionario Final</button>
     </div>
+
 
     <label for="blbInput">2. Resultado de BLB (bib.txt — si no usas el portapapeles automático, pégalo aquí):</label>
     <textarea id="blbInput" style="height:120px;" placeholder="Aquí se leerá automáticamente tu portapapeles al pulsar el Paso 2, o puedes pegar el contenido de bib.txt..."></textarea>
@@ -123,6 +128,33 @@
 </div>
 
 <script>
+    const PROMPT_MAESTRO_V21 = `Analiza el archivo adjunto aplicando el Protocolo Híbrido v2.1 (Modo Exégesis Pura + Respaldo Eidético) y entrégame únicamente un bloque de código TSV (valores separados por tabulaciones reales, sin ningún salto de línea físico dentro de una misma fila).
+
+Reglas de fuente y profundidad (Epojé Exegética):
+- Prioridad bíblica absoluta: Cuando el bloque incluya textos bíblicos ([BLB] o citas), extrae el sentido directamente de la exégesis de esos pasajes, suspendiendo mediante la epojé la mediación doctrinal o coyuntural para revelar su núcleo ontológico y existencial.
+- Respaldo eidético en bloques sin cita: Si alguna pregunta o bloque no contiene textos bíblicos explícitos (o aparece marcada como [Pendiente]), deduce y sintetiza la esencia eidética que corresponde a esa pregunta dentro del arco lógico del estudio original.
+
+Reglas estrictas de formato TSV (13 columnas exactas por fila):
+- Prohibido usar Markdown o saltos de línea dentro de las celdas: Para dar formato interno usa exclusivamente etiquetas HTML (<br>, <strong>, <em>). Esto evita que el bloque de código TSV se corte antes de terminar.
+- Primera fila obligatoria (Metadatos):
+  META\tTítulo principal del estudio en español\tTexto temático y referencia bíblica en español
+- Filas de contenido (una fila por cada bloque lógico: Apertura, Bloques temáticos de preguntas, y Cierre/Síntesis Global):
+  1. categoria: Solo uno de estos cuatro valores exactos: general, ser, hacer, mix.
+  2. badge: Etiqueta breve en mayúsculas (ej. DIMENSIÓN: SER • BLOQUE 1 (PREGS. 1–3)).
+  3. titulo_selector: Título numerado para el menú desplegable.
+  4. epoje: Inventario narrativo/exegético puro en español (limpio de etiquetas técnicas como [BLB]).
+  5. noesis_noema: <strong>Noesis:</strong> ... <br><strong>Noema:</strong> ... (postura intencional de la conciencia y vínculo relacional con Dios).
+  6. variacion: <strong>Accidente:</strong> ... <br><strong>Colapso:</strong> ... <br><strong>Metáfora de Alta Densidad:</strong> ... (incluir un modelo analógico estructural breve).
+  7. tension: Dilema operativo contrastado (A frente a B).
+  8. formula: Ley causal simbólica usando ⇒, ⇔, ∧ o ciclos relacionales (→).
+  9. aforismo: Invariante atómico portable de máxima densidad semántica entre comillas «...».
+  10. variante: Variante espiritual o relacional entre comillas «...» arraigada en el carácter de Dios y la comunión con Él.
+  11. sagrado: Dimensión de Lo Sagrado (carácter inmutable de Dios).
+  12. transformador: Dimensión de Lo Transformador (cambio de lente o postura vital).
+  13. eterno: Dimensión de Lo Eterno (fruto relacional perdurable).
+
+Cierre obligatorio:
+- En la última fila (general), incluye el Invariante Atómico Global en la columna 9, las conexiones transversales con otros estudios clave en la columna 10 y las respuestas completas al recuadro final (How Would You Answer?) en la columna 4.`;
 let studyMap = [];
 let studyMeta = { title: '', themeScripture: '', focusBox: '', finalBox: '' };
 
@@ -465,20 +497,28 @@ async function step2PairAndCopy() {
         output.push('');
     }
 
-    if (studyMeta.finalBox) {
+        if (studyMeta.finalBox) {
         output.push(`[Box] ${studyMeta.finalBox.trim()} [End of box]`);
     }
 
-    const finalString = output.join('\n');
+    const baseOutput = output.join('\n');
+    const includePrompt = document.getElementById('chkIncludePrompt').checked;
+    const finalString = includePrompt 
+        ? `${PROMPT_MAESTRO_V21}\n\n---\n\n${baseOutput}` 
+        : baseOutput;
+
     document.getElementById('finalOutput').value = finalString;
 
     try {
         await navigator.clipboard.writeText(finalString);
-        setStatus('¡Listo! Cuestionario pareado (con respaldo de bloques sin citas y traducción al español) copiado al portapapeles.', 'ok');
+        setStatus(includePrompt 
+            ? '¡Listo! Cuestionario pareado + Prompt Maestro v2.1 copiado al portapapeles.' 
+            : '¡Listo! Cuestionario pareado (sin prompt) copiado al portapapeles.');
     } catch (e) {
         setStatus('Proceso completado. Copia el resultado desde el cuadro inferior.', 'ok');
     }
 }
+
 </script>
 
 </body>

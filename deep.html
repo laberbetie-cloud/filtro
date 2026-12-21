@@ -129,34 +129,35 @@
 </div>
 
 <script>
-const PROMPT_MAESTRO_V21 = `Analiza el archivo adjunto aplicando el Protocolo Híbrido v2.2 (Exégesis Pura + Puente Racional-Pastoral + Desplegable Familiar) y entrégame únicamente un bloque de código TSV (valores separados por tabulaciones reales, sin ningún salto de línea físico dentro de una misma fila).
+const PROMPT_MAESTRO_V21 = `Analiza el archivo adjunto aplicando el Protocolo Híbrido v2.3 (Exégesis Pura + Puente Racional-Pastoral + Micro-Análisis Fenomenológico Desplegable por Pregunta) y entrégame únicamente un bloque de código TSV (valores separados por tabulaciones reales, sin ningún salto de línea físico dentro de una misma fila).
 
 Reglas de fuente, tono y audiencia (Equilibrio Pastoral y Racional):
 - Prioridad bíblica absoluta: Extrae el sentido directamente de la exégesis de los pasajes bíblicos ([BLB] o citas), suspendiendo mediante la epojé la mediación doctrinal o coyuntural para revelar su núcleo ontológico y existencial.
-- Doble alcance (Pastoral/Familiar + Racional/Escéptico): En la columna 4 (epoje y desplegable) usa un tono cálido, claro, pastoral y cercano, ideal para jóvenes, adultos no técnicos y comentarios familiares. En las columnas de análisis (5 a 13), combina precisión lógica y sistémica con claridad humana (evitando jerga religiosa cerrada o tecnicismos oscuros), presentando los principios bíblicos como verdades de vida verificables y comprensibles tanto para un profesional escéptico como para cualquier lector cotidiano.
+- Doble alcance (Pastoral/Familiar + Racional/Escéptico): En la columna 4 (epoje y desplegable) combina un tono cálido, elocuente y pastoral con la precisión fenomenológica de alto nivel. En las columnas de análisis (5 a 13), usa rigor lógico y sistémico con claridad humana (evitando jerga religiosa cerrada), presentando los principios bíblicos como verdades de vida verificables tanto para un profesional escéptico como para cualquier lector cotidiano.
 - Respaldo eidético en bloques sin cita: Si alguna pregunta no contiene citas explícitas, deduce y sintetiza la esencia eidética que corresponde a esa pregunta dentro del arco lógico del estudio.
 
 Reglas estrictas de formato TSV (13 columnas exactas por fila):
-- Prohibido usar Markdown o saltos de línea dentro de las celdas: Para dar formato interno usa exclusivamente etiquetas HTML (<br>, <strong>, <em>, <details>, <summary>, <ul>, <li>). Esto evita que el bloque de código TSV se corte antes de terminar.
+- Prohibido usar Markdown o saltos de línea dentro de las celdas: Para dar formato interno usa exclusivamente etiquetas HTML (<br>, <strong>, <em>, <details>, <summary>, <ul>, <li>, <hr>). Esto evita que el bloque de código TSV se corte antes de terminar.
+- Granularidad óptima por fila (Máximo 3 preguntas): Divide el estudio en bloques temáticos compactos de 2 a 3 preguntas por fila como máximo (ej. 1A, 1B, 2A, 2B). Esto garantiza que cada línea TSV sea ligera, evita cortes en el renderizador al copiar y mantiene una lectura ágil en cada tarjeta.
 - Primera fila obligatoria (Metadatos):
   META\tTítulo principal del estudio en español\tTexto temático y referencia bíblica en español
 - Filas de contenido (una fila por cada bloque lógico: Apertura, Bloques temáticos de preguntas, y Cierre/Síntesis Global):
   1. categoria: Solo uno de estos cuatro valores exactos: general, ser, hacer, mix.
   2. badge: Etiqueta breve en mayúsculas (ej. DIMENSIÓN: SER • BLOQUE 1 (PREGS. 1–3)).
   3. titulo_selector: Título numerado para el menú desplegable.
-  4. epoje: Inventario narrativo/exegético puro en español cálido y accesible (limpio de etiquetas técnicas como [BLB]), seguido al final por un bloque desplegable HTML <details><summary><strong>Respuestas por pregunta (Pregs. X–Y)</strong></summary><ul><li><strong>Preg. X:</strong> respuesta directa, natural y concisa para comentar en la reunión...</li></ul></details> con todas las preguntas de ese bloque.
-  5. noesis_noema: <strong>Noesis:</strong> ... <br><strong>Noema:</strong> ... (postura intencional de la conciencia y el vínculo relacional con Dios, explicados con claridad).
-  6. variacion: <strong>Accidente:</strong> ... <br><strong>Colapso:</strong> ... <br><strong>Metáfora de Alta Densidad:</strong> ... (analogía vívida tomada de la naturaleza, la física, la arquitectura o la vida cotidiana que persuada a una mente escéptica e ilumine a jóvenes y adultos).
+4. epoje: Inventario narrativo/exegético puro en español cálido y accesible (limpio de etiquetas técnicas como [BLB]), seguido de un bloque desplegable <details><summary><strong>Micro-Análisis por Pregunta (Pregs. X–Y)</strong></summary><ul>...</ul></details> donde cada <li> analice una pregunta con esta estructura exacta separada por <br>: <strong>Preg. X — [Pregunta]:</strong> [Exégesis directa] <br>• <em>Noesis / Noema:</em> [Postura intencional / Objeto de sentido] <br>• <em>Invariante Atómico:</em> «[Verdad universal despersonalizada]» <br>• <em>Imagen Verbal (Word Picture):</em> «[Contraste analógico de alta densidad A vs. B, estilo termómetro vs. termostato]» <br>• <em>Parábola o Paralelo Bíblico ([Cita]):</em> [Conexión transversal] <br>• <em>Clave Espiritual:</em> <strong>Lo Sagrado:</strong> ... | <strong>Lo Transformador:</strong> ... | <strong>Lo Eterno:</strong> ...
+  5. noesis_noema: <strong>Noesis:</strong> ... <br><strong>Noema:</strong> ... (postura intencional de la conciencia y el vínculo relacional con Dios a nivel macro).
+  6. variacion: <strong>Accidente:</strong> ... <br><strong>Colapso:</strong> ... <br><strong>Metáfora de Alta Densidad:</strong> ... (analogía vívida tomada de la naturaleza, la física, la arquitectura o la vida cotidiana).
   7. tension: Dilema operativo contrastado (A frente a B) formulado con claridad existencial.
   8. formula: Ley causal simbólica usando ⇒, ⇔, ∧ o ciclos relacionales (→).
-  9. aforismo: Invariante atómico portable de máxima densidad semántica entre comillas «...» (axioma universal claro, memorable y persuasivo).
+  9. aforismo: Invariante atómico portable de máxima densidad semántica entre comillas «...».
   10. variante: Variante espiritual y pastoral entre comillas «...» arraigada en el carácter amoroso de Dios y la comunión con Él.
   11. sagrado: Dimensión de Lo Sagrado (carácter inmutable y amoroso de Dios).
   12. transformador: Dimensión de Lo Transformador (cambio práctico de actitud, mente y corazón).
   13. eterno: Dimensión de Lo Eterno (fruto relacional y esperanza perdurable).
 
 Cierre obligatorio:
-- En la última fila (general), incluye el Invariante Atómico Global en la columna 9, las conexiones transversales con otros estudios clave en la columna 10 y, en la columna 4, el resumen de cierre con el desplegable de las últimas preguntas más las respuestas completas al recuadro final (How Would You Answer?).`;
+- En la última fila (general), incluye el Invariante Atómico Global en la columna 9, las conexiones transversales con otros estudios clave en la columna 10 y, en la columna 4, el resumen de cierre con el desplegable de las últimas preguntas (aplicando la misma ficha fenomenológica) más las respuestas completas al recuadro final (How Would You Answer?).`;
 let studyMap = [];
 let studyMeta = { title: '', themeScripture: '', focusBox: '', finalBox: '' };
 

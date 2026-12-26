@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Eje, corriente de sentido y veleta</title>
+<style>
+  html, body {
+    margin: 0; height: 100%; overflow: hidden;
+    background: #05070d; color: #eaf6ff;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  .controls {
+    position: fixed; left: 16px; bottom: 16px;
+    background: rgba(8, 18, 32, .78);
+    border: 1px solid rgba(120, 200, 255, .22);
+    padding: 12px 14px; border-radius: 14px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 30px rgba(0,0,0,.35);
+    font-size: 13px;
+  }
+  .controls input[type="range"] { width: 240px; accent-color: #6fe3ff; }
+  #readout { margin-top: 8px; color: #b9dfff; font-variant-numeric: tabular-nums; }
+  .legend {
+    position: fixed; right: 16px; bottom: 16px;
+    max-width: 310px;
+    background: rgba(8, 18, 32, .72);
+    border: 1px solid rgba(120, 200, 255, .18);
+    padding: 12px 14px; border-radius: 14px;
+    backdrop-filter: blur(8px);
+    font-size: 12px; line-height: 1.45; color: #b9dfff;
+  }
+  .legend b { color: #eaf6ff; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div class="controls">
+  <label>Ángulo de la veleta
+    <input id="angle" type="range" min="0" max="360" value="135" step="1">
+  </label>
+  <div id="readout"></div>
+</div>
+
+<div class="legend">
+  <b>Figura dinámica:</b> el eje central sostiene; la corriente de partículas
+  espirales nace del eje y atrae hacia la unidad. La veleta nunca se desconecta
+  del centro: solo cambia su ángulo. Alineada hacia el centro = paz;
+  opuesta = desgaste.
+  <br><b>Interacción:</b> arrastra el puntero sobre el lienzo o mueve el deslizador.
+</div>
+
+<script>
+(() => {
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const angleInput = document.getElementById('angle');
+  const readout = document.getElementById('readout');
+
+  let W = 0, H = 0, cx = 0, cy = 0, scale = 1;
+  let vaneAngle = degToRad(Number(angleInput.value));
+  let pointerActive = false;
+  let t = 0;
+
+  const POS_ANGLE = -Math.PI * 0.25; // posición fija de la veleta alrededor del centro
+  const TAU = Math.PI * 2;
+
+  const particles = [];
+  const PARTICLE_COUNT = 220;
+
+  function degToRad(d) { return d * Math.PI / 180; }
+  function radToDeg(r) { return ((r * 180 / Math.PI) % 360 + 360) % 360; }
+
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    W = canvas.clientWidth;
+    H = canvas.clientHeight;
+    canvas.width = Math.floor(W * dpr);
+    canvas.height = Math.floor(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cx = W / 2;
+    cy = H / 2;
+    scale = Math.min(W, H);
+  }
+
+  function makeParticle(initial = false) {
+    const maxR = scale * 0.50;
+    return {
+      r: initial ? scale * (0.12 + Math.random() * 0.38)
+                 : scale * (0.42 + Math.random() * 0.10),
+      a: Math.random() * TAU,
+      speed: 35 + Math.random() * 85,      // px/s hacia el centro
+      spin: 0.22 + Math.random() * 0.55,   // rad/s alrededor del eje
+      size: 1 + Math.random() * 2.2
+    };
+  }
+
+  function initParticles() {
+    particles.length = 0;
+    for (let i = 0; i < PARTICLE_COUNT; i++) particles.push(makeParticle(true));
+  }
+
+  function updateParticles(dt) {
+    for (const p of particles) {
+      p.r -= p.speed * dt;
+      p.a += p.spin * dt;
+
+      if (p.r < scale * 0.012) {
+        Object.assign(p, makeParticle(false));
+      }
+    }
+  }
+
+  function vanePosition() {
+    const orbitR = scale * 0.34;
+    return {
+      x: cx + Math.cos(POS_ANGLE) * orbitR,
+      y: cy + Math.sin(POS_ANGLE) * orbitR,
+      orbitR
+    };
+  }
+
+  function normalizeDelta(a) {
+    while (a > Math.PI) a -= TAU;
+    while (a < -Math.PI) a += TAU;
+    return a;
+  }
+
+  function colorForAlign(a) {
+    // a = cos(ángulo entre veleta y dirección al centro)
+    if (a >= 0) {
+      const k = a; // 0..1 -> paz
+      return `rgb(${Math.round(140 - 60 * k)},${Math.round(180 + 75 * k)},${Math.round(220 - 10 * k)})`;
+    } else {
+      const k = -a; // 0..1 -> desgaste
+      return `rgb(${Math.round(140 + 115 * k)},${Math.round(180 - 90 * k)},${Math.round(220 - 150 * k)})`;
+    }
+  }
+
+  function drawBackground() {
+    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(W, H) * 0.75);
+    g.addColorStop(0, 'rgba(16, 45, 78, 0.42)');
+    g.addColorStop(0.45, 'rgba(6, 16, 30, 0.35)');
+    g.addColorStop(1, 'rgba(2, 4, 9, 0.92)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  function drawSupport() {
+    // “Nos sostiene sin condición”: halo/elipse inferior siempre presente
+    const y = cy + scale * 0.40;
+    const g = ctx.createRadialGradient(cx, y, 0, cx, y, scale * 0.62);
+    g.addColorStop(0, 'rgba(70, 160, 255, 0.16)');
+    g.addColorStop(0.55, 'rgba(70, 160, 255, 0.06)');
+    g.addColorStop(1, 'rgba(70, 160, 255, 0)');
+
+    ctx.save();
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.ellipse(cx, y, scale * 0.60, scale * 0.13, 0, 0, TAU);
+    ctx.fill();
+
+    ctx.strokeStyle = 'rgba(120, 210, 255, 0.18)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.ellipse(cx, y, scale * 0.52, scale * 0.09, 0, Math.PI, TAU);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawAxisAndRings() {
+    // Anillos concéntricos: campo de unidad
+    for (let i = 1; i <= 5; i++) {
+      const r = scale * (0.09 * i);
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, TAU);
+      ctx.strokeStyle = `rgba(110, 190, 255, ${0.09 - i * 0.011})`;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    // Eje vertical
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.shadowColor = 'rgba(110, 220, 255, 0.85)';
+    ctx.shadowBlur = 24;
+    ctx.strokeStyle = 'rgba(110, 220, 255, 0.20)';
+    ctx.lineWidth = 9;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - scale * 0.46);
+    ctx.lineTo(cx, cy + scale * 0.46);
+    ctx.stroke();
+
+    ctx.shadowBlur = 12;
+    ctx.strokeStyle = 'rgba(170, 240, 255, 0.55)';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - scale * 0.46);
+    ctx.lineTo(cx, cy + scale * 0.46);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawFlow() {
+    // Corriente de sentido: partículas espirales que caen hacia la unidad
+    for (const p of particles) {
+      const x = cx + Math.cos(p.a) * p.r;
+      const y = cy + Math.sin(p.a) * p.r;
+
+      const prevA = p.a - p.spin * 0.10;
+      const prevR = p.r + p.speed * 0.10;
+      const px = cx + Math.cos(prevA) * prevR;
+      const py = cy + Math.sin(prevA) * prevR;
+
+      const alpha = Math.max(0.08, Math.min(0.75, 1 - p.r / (scale * 0.52)));
+
+      ctx.strokeStyle = `rgba(95, 215, 255, ${alpha * 0.75})`;
+      ctx.lineWidth = p.size * 0.75;
+      ctx.beginPath();
+      ctx.moveTo(px, py);
+      ctx.lineTo(x, y);
+      ctx.stroke();
+
+      ctx.fillStyle = `rgba(185, 245, 255, ${alpha})`;
+      ctx.beginPath();
+      ctx.arc(x, y, p.size * 0.8, 0, TAU);
+      ctx.fill();
+    }
+  }
+
+  function drawUnity() {
+    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, scale * 0.075);
+    g.addColorStop(0, 'rgba(240, 255, 255, 1)');
+    g.addColorStop(0.25, 'rgba(140, 235, 255, 0.95)');
+    g.addColorStop(1, 'rgba(60, 150, 255, 0)');
+
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(cx, cy, scale * 0.075, 0, TAU);
+    ctx.fill();
+
+    ctx.fillStyle = 'rgba(245, 255, 255, 0.95)';
+    ctx.beginPath();
+    ctx.arc(cx, cy, scale * 0.009, 0, TAU);
+    ctx.fill();
+  }
+
+  function drawVane() {
+    const vp = vanePosition();
+    const inward = POS_ANGLE + Math.PI; // dirección desde la veleta hacia el centro
+    const align = Math.cos(vaneAngle - inward); // 1 = hacia el centro; -1 = opuesta
+
+    const peace = Math.max(0, align);
+    const wear = Math.max(0, -align);
+    const col = colorForAlign(align);
+
+    // Vibración de desgaste
+    const jx = Math.sin(t * 37) * wear * 2.4;
+    const jy = Math.cos(t * 41) * wear * 2.4;
+    const vx = vp.x + jx;
+    const vy = vp.y + jy;
+
+    // “Nunca desconectados del centro”: hilo siempre visible
+    ctx.save();
+    ctx.strokeStyle = `rgba(150, 220, 255, ${0.35 + 0.35 * peace})`;
+    ctx.lineWidth = 1.4;
+    ctx.setLineDash([6, 7]);
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(vx, vy);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+
+    // Arco del ángulo entre “hacia el centro” y la veleta
+    const delta = normalizeDelta(vaneAngle - inward);
+    const arcR = scale * 0.058;
+    ctx.save();
+    ctx.strokeStyle = col;
+    ctx.lineWidth = 2;
+    ctx.globalAlpha = 0.85;
+    ctx.beginPath();
+    ctx.arc(vx, vy, arcR, inward, inward + delta, delta < 0);
+    ctx.stroke();
+    ctx.restore();
+
+    // Veleta
+    const len = scale * 0.115;
+    const ex = vx + Math.cos(vaneAngle) * len;
+    const ey = vy + Math.sin(vaneAngle) * len;
+
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.shadowColor = col;
+    ctx.shadowBlur = 12 + 22 * wear + 8 * peace;
+
+    ctx.strokeStyle = col;
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(vx, vy);
+    ctx.lineTo(ex, ey);
+    ctx.stroke();
+
+    // Punta de flecha
+    const head = scale * 0.028;
+    const left = vaneAngle + Math.PI * 0.80;
+    const right = vaneAngle - Math.PI * 0.80;
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    ctx.moveTo(ex, ey);
+    ctx.lineTo(ex + Math.cos(left) * head, ey + Math.sin(left) * head);
+    ctx.lineTo(ex + Math.cos(right) * head, ey + Math.sin(right) * head);
+    ctx.closePath();
+    ctx.fill();
+
+    // Base de la veleta
+    ctx.shadowBlur = 16;
+    ctx.fillStyle = 'rgba(230, 250, 255, 0.95)';
+    ctx.beginPath();
+    ctx.arc(vx, vy, scale * 0.012, 0, TAU);
+    ctx.fill();
+    ctx.restore();
+
+    // Etiquetas
+    ctx.save();
+    ctx.font = `${Math.max(11, scale * 0.017)}px system-ui, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(200, 235, 255, 0.78)';
+    ctx.fillText('Eje / Unidad', cx, cy - scale * 0.455);
+    ctx.fillText('Sostén incondicional', cx, cy + scale * 0.455);
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = 'rgba(160, 230, 255, 0.72)';
+    ctx.fillText('Corriente de sentido → unidad', 20, 30);
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = col;
+    ctx.font = `600 ${Math.max(12, scale * 0.019)}px system-ui, sans-serif`;
+    ctx.fillText(align > 0.15 ? 'Paz' : align < -0.15 ? 'Desgaste' : 'Tensión', vx, vy - scale * 0.075);
+    ctx.restore();
+
+    // Lectura textual
+    const deg = radToDeg(vaneAngle);
+    const estado = align > 0.65 ? 'Paz / alineación'
+                 : align < -0.15 ? 'Desgaste / oposición'
+                 : 'Tensión / ángulo intermedio';
+    readout.textContent =
+      `Ángulo: ${deg.toFixed(0)}° · Alineación: ${(align * 100).toFixed(0)}% · ${estado}`;
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    drawBackground();
+    drawSupport();
+    drawAxisAndRings();
+    drawFlow();
+    drawUnity();
+    drawVane();
+  }
+
+  function updatePointerAngle(ev) {
+    const rect = canvas.getBoundingClientRect();
+    const mx = ev.clientX - rect.left;
+    const my = ev.clientY - rect.top;
+    const vp = vanePosition();
+    vaneAngle = Math.atan2(my - vp.y, mx - vp.x);
+    angleInput.value = radToDeg(vaneAngle).toFixed(0);
+  }
+
+  canvas.addEventListener('pointerdown', (ev) => {
+    pointerActive = true;
+    canvas.setPointerCapture(ev.pointerId);
+    updatePointerAngle(ev);
+  });
+
+  canvas.addEventListener('pointermove', (ev) => {
+    if (pointerActive) updatePointerAngle(ev);
+  });
+
+  canvas.addEventListener('pointerup', () => { pointerActive = false; });
+  canvas.addEventListener('pointercancel', () => { pointerActive = false; });
+
+  angleInput.addEventListener('input', () => {
+    vaneAngle = degToRad(Number(angleInput.value));
+  });
+
+  window.addEventListener('resize', () => {
+    resize();
+    initParticles();
+  });
+
+  let last = performance.now();
+
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    t = now / 1000;
+
+    updateParticles(dt);
+    draw();
+
+    requestAnimationFrame(frame);
+  }
+
+  resize();
+  initParticles();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

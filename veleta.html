@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poste-manantial, río y veleta · + Veleta clásica</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%;
+    background: #05070d; color: #eaf6ff;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    overflow: hidden;
+  }
+  body { display: flex; flex-direction: column; height: 100vh; }
+  .tabs {
+    display: flex; gap: 6px; padding: 10px 14px 0;
+    flex-shrink: 0;
+  }
+  .tabs button {
+    background: rgba(8,18,32,.78);
+    color: #b9dfff; border: 1px solid rgba(120,200,255,.22);
+    padding: 8px 16px; border-radius: 10px 10px 0 0;
+    cursor: pointer; font-size: 13px; font-family: inherit;
+    transition: all .2s;
+  }
+  .tabs button.active {
+    background: rgba(30,70,120,.85);
+    color: #eaf6ff; border-color: rgba(120,200,255,.5);
+  }
+  .view { display: none; flex: 1; position: relative; min-height: 0; }
+  .view.active { display: block; }
+  #c { display: block; width: 100%; height: 100%; }
+  
+  .controls {
+    position: absolute; left: 16px; bottom: 16px;
+    background: rgba(8,18,32,.78);
+    border: 1px solid rgba(120,200,255,.22);
+    padding: 12px 14px; border-radius: 14px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 30px rgba(0,0,0,.35);
+    font-size: 13px;
+    z-index: 10;
+  }
+  .controls input[type="range"] { width: 240px; accent-color: #6fe3ff; }
+  #readout { margin-top: 8px; color: #b9dfff; font-variant-numeric: tabular-nums; font-size: 12px; }
+  
+  .legend {
+    position: absolute; right: 16px; bottom: 16px;
+    max-width: 320px;
+    background: rgba(8,18,32,.72);
+    border: 1px solid rgba(120,200,255,.18);
+    padding: 12px 14px; border-radius: 14px;
+    backdrop-filter: blur(8px);
+    font-size: 12px; line-height: 1.45; color: #b9dfff;
+    z-index: 10;
+  }
+  .legend b { color: #eaf6ff; }
+  
+  #veleta {
+    overflow-y: auto;
+    padding: 20px;
+    background: radial-gradient(circle at 50% 40%, #0a1628, #030610 70%);
+  }
+  #veleta.active { display: flex; flex-direction: column; align-items: center; }
+  .veleta-svg { max-width: 640px; width: 100%; }
+  .caption {
+    max-width: 640px; margin-top: 16px; font-size: 13px; line-height: 1.6;
+    color: #b9dfff; text-align: center;
+  }
+  .caption b { color: #eaf6ff; }
+  .note {
+    max-width: 640px; margin-top: 10px; font-size: 11px; color: #7a9ab8;
+    text-align: center; font-style: italic;
+  }
+  
+  @media (max-width: 720px) {
+    .legend { display: none; }
+    .controls { left: 8px; right: 8px; bottom: 8px; }
+    .controls input[type="range"] { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="tabs">
+  <button class="tab active" data-view="dinamica">Poste-manantial, río y veleta</button>
+  <button class="tab" data-view="veleta">¿Qué es una veleta? (ilustración)</button>
+</div>
+
+<div id="dinamica" class="view active">
+  <canvas id="c"></canvas>
+  <div class="controls">
+    <label>Ángulo de la veleta
+      <input id="angle" type="range" min="0" max="360" value="180" step="1">
+    </label>
+    <div id="readout"></div>
+  </div>
+  <div class="legend">
+    <b>Poste-manantial:</b> el mismo eje es sostén (no te suelta) y origen de la corriente (te atrae).<br>
+    <b>Río:</b> corriente que nace del poste y fluye hacia la izquierda.<br>
+    <b>Veleta:</b> nunca se desconecta del poste; solo gira. Paralela al flujo = el agua pasa suave (paz). De costado o contra el flujo = el agua golpea (desgaste).<br>
+    <b>Interacción:</b> arrastra el puntero o mueve el deslizador.
+  </div>
+</div>
+
+<div id="veleta" class="view">
+  <svg class="veleta-svg" viewBox="0 0 640 520" xmlns="http://www.w3.org/2000/svg">
+    <!-- ... -->
+  </svg>
+  <div class="caption">
+    <b>Una veleta clásica</b> tiene una flecha que señala de dónde viene el viento, un timón o cola que “caza” el viento para girarla, y letras N, S, E, O que indican los puntos cardinales. Gira libremente sobre su poste: nunca se suelta, solo se orienta.
+  </div>
+  <div class="note">Ilustración esquemática (no es una fotografía real).</div>
+</div>
+
+<script>
+// Dynamic figure code
+</script>
+</body>
+</html>

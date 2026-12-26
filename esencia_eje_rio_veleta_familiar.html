@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#05070d">
+<title>Eje · Río · Veleta — Esencia · JCF</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: #05070d; color: #eaf6ff;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+  }
+  .page { max-width: 880px; margin: 0 auto; padding: 24px 18px 40px; }
+  header {
+    border-bottom: 1px solid rgba(120,200,255,.22);
+    padding-bottom: 14px; margin-bottom: 18px;
+  }
+  .kicker {
+    font-size: 10.5px; text-transform: uppercase; letter-spacing: .14em;
+    color: #6fe3ff; margin-bottom: 6px;
+  }
+  h1 { font-size: 21px; font-weight: 700; margin: 0 0 4px; letter-spacing: -.01em; line-height: 1.25; }
+  .subtitle { font-size: 13px; color: #9dc4e6; margin: 0; }
+  .author { font-size: 12.5px; color: #ffb86f; margin: 8px 0 0; letter-spacing: .08em; }
+  .diagram {
+    margin: 16px 0 8px;
+    background: rgba(8,18,32,.55);
+    border: 1px solid rgba(120,200,255,.18);
+    border-radius: 12px; padding: 8px;
+  }
+  .diagram svg { width: 100%; height: auto; display: block; }
+  .essence {
+    font-size: 13.5px; color: #cfe4ff;
+    background: rgba(30,70,120,.22);
+    border-left: 3px solid #6fe3ff;
+    padding: 10px 14px; border-radius: 6px;
+    margin: 10px 0 18px;
+  }
+  h2 {
+    font-size: 14px; font-weight: 600; margin: 22px 0 10px;
+    color: #b9e4ff; text-transform: uppercase; letter-spacing: .06em;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 8px;
+  }
+  table {
+    width: 100%; border-collapse: collapse; font-size: 12px;
+    background: rgba(8,18,32,.5); overflow: hidden;
+    border: 1px solid rgba(120,200,255,.14);
+    min-width: 480px;
+  }
+  th, td {
+    padding: 8px 10px; text-align: left; vertical-align: top;
+    border-bottom: 1px solid rgba(120,200,255,.08);
+  }
+  th {
+    background: rgba(30,70,120,.35); color: #cfe4ff;
+    font-weight: 600; font-size: 10.5px;
+    text-transform: uppercase; letter-spacing: .04em;
+  }
+  tr:last-child td { border-bottom: none; }
+  td:first-child { color: #eaf6ff; font-weight: 500; }
+  .ref {
+    display: inline-block; font-family: ui-monospace, Menlo, monospace;
+    font-size: 10.5px; color: #6fe3ff;
+    background: rgba(110,220,255,.10);
+    padding: 1px 5px; border-radius: 4px; margin: 1px 2px 1px 0;
+    white-space: nowrap;
+  }
+  .guarda { color: #ffb86f; font-size: 11px; }
+  ul.list {
+    list-style: none; padding: 0; margin: 0;
+    display: grid; gap: 6px;
+  }
+  ul.list li {
+    background: rgba(8,18,32,.5);
+    border: 1px solid rgba(120,200,255,.10);
+    border-left: 3px solid #6fe3ff;
+    padding: 8px 12px; border-radius: 6px;
+    font-size: 12.5px;
+  }
+  ul.list li b { color: #eaf6ff; }
+  ul.warn li { border-left-color: #ff9d6f; }
+  .note {
+    font-size: 11.5px; color: #8fb0cc; margin-top: 10px;
+    padding: 10px 12px; background: rgba(8,18,32,.30);
+    border-radius: 6px; border-left: 2px solid #ffb86f;
+  }
+  .note b { color: #ffcf9f; }
+  footer {
+    margin-top: 26px; padding-top: 14px;
+    border-top: 1px solid rgba(120,200,255,.15);
+    font-size: 11px; color: #7a9ab8; text-align: center;
+  }
+  /* ===== Vínculos bíblicos ===== */
+  a.ref, a.ref:visited {
+    color: #6fe3ff;
+    text-decoration: none;
+    cursor: pointer;
+    border-bottom: 1px dotted rgba(110,220,255,.45);
+    transition: background .15s ease, border-color .15s ease, color .15s ease;
+    -webkit-tap-highlight-color: rgba(110,220,255,.25);
+  }
+  a.ref:hover, a.ref:focus-visible, a.ref:active {
+    background: rgba(110,220,255,.25);
+    color: #eaf6ff;
+    border-bottom-color: #6fe3ff;
+    outline: none;
+  }
+  a.ref:hover::after, a.ref:focus-visible::after {
+    content: ' ↗';
+    font-size: 9px;
+    opacity: .75;
+  }
+  a.ref:focus-visible {
+    outline: 2px solid #6fe3ff;
+    outline-offset: 2px;
+  }
+  @media (max-width: 640px) {
+    .page { padding: 18px 14px 32px; }
+    h1 { font-size: 19px; }
+    a.ref {
+      padding: 3px 7px;
+      display: inline-block;
+      margin: 2px 3px 2px 0;
+    }
+    table { font-size: 11.5px; min-width: 440px; }
+    th, td { padding: 7px 8px; }
+    ul.list li { font-size: 12px; }
+  }
+  @media print {
+    body { background: #fff; color: #111; }
+    .page { padding: 16px; }
+    h1, td:first-child, ul.list li b { color: #111; }
+    h2 { color: #1a4a7a; }
+    .subtitle, .note, footer { color: #555; }
+    table, ul.list li { background: #fff; border-color: #ccc; }
+    th { background: #e8f0f8; color: #1a4a7a; }
+    .essence { background: #f0f6fc; color: #111; }
+    .ref, a.ref, a.ref:visited { background: #e8f0f8; color: #1a4a7a; border-bottom: none; }
+    .guarda { color: #b85a1a; }
+    ul.warn li { border-left-color: #c05020; }
+    .diagram { background: #fff; border-color: #ccc; }
+    a.ref:hover::after, a.ref:focus-visible::after { content: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="kicker">Esencia · Eje, campo y veleta</div>
+    <h1>El tiempo como medio de comprensión</h1>
+    <p class="subtitle">Ya pero todavía no · De la física del poste-manantial al Logos bíblico</p>
+    <p class="author">— JCF</p>
+  </header>
+
+  <div class="diagram">
+    <svg viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama del eje temporal: ya desde el eje, todavía no desde la veleta">
+      <defs>
+        <radialGradient id="bgGrad" cx="0.12" cy="0.35" r="0.9">
+          <stop offset="0" stop-color="#0e2c4e"/>
+          <stop offset="0.5" stop-color="#06121f"/>
+          <stop offset="1" stop-color="#02040a"/>
+        </radialGradient>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="3" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <filter id="glowSoft">
+          <feGaussianBlur stdDeviation="6" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <marker id="arrowCyan" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L9,3 z" fill="#6fe3ff"/>
+        </marker>
+        <marker id="arrowGold" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L9,3 z" fill="#ffb86f"/>
+        </marker>
+        <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L9,3 z" fill="#a8ff9f"/>
+        </marker>
+      </defs>
+
+      <rect width="720" height="560" fill="url(#bgGrad)"/>
+
+      <line x1="90" y1="70" x2="90" y2="490" stroke="#6fe3ff" stroke-width="3" filter="url(#glow)" opacity="0.5"/>
+      <line x1="90" y1="70" x2="90" y2="490" stroke="#eaf6ff" stroke-width="1" opacity="0.75"/>
+
+      <circle cx="90" cy="210" r="14" fill="#6fe3ff" opacity="0.25" filter="url(#glowSoft)"/>
+      <circle cx="90" cy="210" r="5" fill="#eaf6ff" filter="url(#glow)"/>
+
+      <text x="90" y="52" text-anchor="middle" fill="#6fe3ff" font-family="system-ui, sans-serif" font-size="13" font-weight="700">EJE · ETERNIDAD</text>
+      <text x="90" y="525" text-anchor="middle" fill="#8fb0cc" font-family="system-ui, sans-serif" font-size="10">Dios es eterno</text>
+      <text x="90" y="538" text-anchor="middle" fill="#8fb0cc" font-family="system-ui, sans-serif" font-size="10">(Sal 90:2 · 2 Pe 3:8)</text>
+
+      <line x1="140" y1="390" x2="690" y2="390" stroke="#b9e4ff" stroke-width="2" marker-end="url(#arrowCyan)" opacity="0.75"/>
+      <text x="415" y="418" text-anchor="middle" fill="#b9e4ff" font-family="system-ui, sans-serif" font-size="12" font-weight="600">TIEMPO HUMANO · recepción paso a paso</text>
+
+      <g stroke="#6fe3ff" stroke-width="1" stroke-dasharray="4,5" opacity="0.28">
+        <line x1="90" y1="210" x2="190" y2="390"/>
+        <line x1="90" y1="210" x2="270" y2="390"/>
+        <line x1="90" y1="210" x2="350" y2="390"/>
+        <line x1="90" y1="210" x2="430" y2="390"/>
+        <line x1="90" y1="210" x2="510" y2="390"/>
+        <line x1="90" y1="210" x2="670" y2="390"/>
+      </g>
+
+      <text x="250" y="245" text-anchor="middle" fill="#ffb86f" font-family="system-ui, sans-serif" font-size="12" font-weight="700">YA · ya está hecho</text>
+      <text x="250" y="260" text-anchor="middle" fill="#8fb0cc" font-family="system-ui, sans-serif" font-size="10">desde el eje, un solo instante</text>
+
+      <g transform="translate(340, 390)">
+        <g>
+          <animateTransform attributeName="transform" type="rotate" values="-10;10;-10" dur="3s" repeatCount="indefinite"/>
+          <line x1="-26" y1="0" x2="26" y2="0" stroke="#a8ff9f" stroke-width="3"/>
+          <polygon points="26,0 16,-6 16,6" fill="#a8ff9f"/>
+          <polygon points="-26,0 -34,-4 -34,4" fill="#a8ff9f" opacity="0.5"/>
+        </g>
+        <circle cx="0" cy="0" r="4" fill="#eaf6ff" filter="url(#glow)"/>
+      </g>
+      <text x="340" y="440" text-anchor="middle" fill="#a8ff9f" font-family="system-ui, sans-serif" font-size="10" font-weight="600">VELETA · aquí y ahora</text>
+
+      <circle cx="580" cy="390" r="7" fill="#ffb86f" filter="url(#glow)"/>
+      <text x="580" y="440" text-anchor="middle" fill="#ffb86f" font-family="system-ui, sans-serif" font-size="10" font-weight="700">Borrón de pecados</text>
+      <text x="580" y="453" text-anchor="middle" fill="#8fb0cc" font-family="system-ui, sans-serif" font-size="9">(Hch 3:19)</text>
+
+      <line x1="90" y1="210" x2="580" y2="390" stroke="#ffb86f" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arrowGold)" opacity="0.95"/>
+
+      <path d="M 340 390 Q 460 260 580 390" fill="none" stroke="#a8ff9f" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arrowGreen)"/>
+      <text x="460" y="295" text-anchor="middle" fill="#a8ff9f" font-family="system-ui, sans-serif" font-size="12" font-weight="700">TODAVÍA NO · paso a paso</text>
+      <text x="460" y="310" text-anchor="middle" fill="#8fb0cc" font-family="system-ui, sans-serif" font-size="10">desde la veleta, se recibe</text>
+
+      <text x="400" y="495" text-anchor="middle" fill="#b9dfff" font-family="system-ui, sans-serif" font-size="11" font-style="italic">«Gemimos esperando» (Rom 8:23) · «No que ya lo haya alcanzado» (Fil 3:12)</text>
+    </svg>
+  </div>
+
+  <div class="essence">
+    <b>El eje sostiene; el río atrae; la veleta orienta.</b> Desde el eje: <b style="color:#ffb86f">YA</b>. Desde la veleta: <b style="color:#a8ff9f">TODAVÍA NO</b>. El mismo evento, dos perspectivas reales a la vez.
+  </div>
+
+  <h2>La esencia en una tabla</h2>
+  <div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Física</th>
+        <th>Logos</th>
+        <th>Texto</th>
+        <th>Salvaguarda</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Poste</td>
+        <td>Sostén (Hub)</td>
+        <td><span class="ref">Col 1:17</span></td>
+        <td class="guarda">nunca suelta</td>
+      </tr>
+      <tr>
+        <td>Manantial</td>
+        <td>Origen único</td>
+        <td><span class="ref">Jn 4:14</span></td>
+        <td class="guarda">no es recompensa</td>
+      </tr>
+      <tr>
+        <td>Río</td>
+        <td>Logos (campo)</td>
+        <td><span class="ref">Jn 1:1-3</span></td>
+        <td class="guarda">orienta, no ordena</td>
+      </tr>
+      <tr>
+        <td>Veleta</td>
+        <td>Consciencia</td>
+        <td><span class="ref">Gén 1:27</span></td>
+        <td class="guarda">conexión constitutiva</td>
+      </tr>
+      <tr>
+        <td>Ángulo</td>
+        <td>Intencionalidad</td>
+        <td><span class="ref">Rom 8:5-6</span></td>
+        <td class="guarda">orientación, no obediencia</td>
+      </tr>
+      <tr>
+        <td>Paralela al flujo</td>
+        <td>Paz</td>
+        <td><span class="ref">Fil 4:7</span></td>
+        <td class="guarda">resonancia, no premio</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Salvaguardas</h2>
+  <ul class="list">
+    <li><span class="ref">Sant 1:13-17</span> — «nadie es tentado por Dios»: el desgaste no es acción divina.</li>
+    <li><span class="ref">Rom 1:18</span> — «la ira se revela» (presente pasivo): gradiente que se revela contra la desalineación, no emoción reactiva.</li>
+    <li><span class="ref">Rom 1:24-28</span> — «Dios los entregó»: dejó actuar la fricción, no castigó emocionalmente.</li>
+    <li><span class="ref">Jn 3:19-20</span> — «la condenación es esta»: la condenación es la desalineación misma.</li>
+  </ul>
+
+  <h2>Tiempo y economía divina</h2>
+  <ul class="list">
+    <li><b>Perfecto / aoristo griego</b> (<span class="ref">Jn 5:24</span> <span class="ref">2 Cor 5:17</span> <span class="ref">Ef 2:6</span> <span class="ref">Rom 8:30</span>): ya consumado desde el eje.</li>
+    <li><b>La veleta</b>: recepción y despliegue paso a paso en el tiempo.</li>
+    <li><b>El tiempo no retrasa a Dios</b>: es la condición de nuestra comprensión y de nuestra libertad.</li>
+    <li><b>Tensión «ya / todavía no»</b>: el «ya» es real desde Dios; el «todavía no» es real desde nosotros (<span class="ref">Rom 8:23</span> <span class="ref">Fil 3:12</span>).</li>
+  </ul>
+
+  <div class="note">
+    <b>Precisión sobre Romanos 1:18 y 1:24-28.</b> El texto dice que la ira de Dios <i>se revela</i> (presente pasivo). El mecanismo del texto es compatible con leerla como gradiente que se revela contra la desalineación, sin negar la lectura retributiva que otras tradiciones ven ahí. Ambas lecturas pueden sostenerse; esta hoja propone la primera como pedagogía, no como exclusión de la segunda.
+  </div>
+
+  <footer>
+    Esencia · Eje, río y veleta · JCF
+  </footer>
+
+</div>
+
+<script>
+(() => {
+  const BOOK_MAP = {
+    'Gén':'Genesis','Éx':'Exodus','Lev':'Leviticus','Núm':'Numbers',
+    'Deut':'Deuteronomy','Jos':'Joshua','Jue':'Judges','Rut':'Ruth',
+    '1 Sam':'1 Samuel','2 Sam':'2 Samuel','1 Re':'1 Kings','2 Re':'2 Kings',
+    '1 Cr':'1 Chronicles','2 Cr':'2 Chronicles','Esd':'Ezra','Neh':'Nehemiah',
+    'Est':'Esther','Job':'Job','Sal':'Psalm','Prov':'Proverbs',
+    'Ecl':'Ecclesiastes','Cant':'Song of Solomon','Is':'Isaiah','Jer':'Jeremiah',
+    'Lam':'Lamentations','Ez':'Ezekiel','Dan':'Daniel','Os':'Hosea',
+    'Joel':'Joel','Am':'Amos','Abd':'Obadiah','Jon':'Jonah',
+    'Miq':'Micah','Nah':'Nahum','Hab':'Habakkuk','Sof':'Zephaniah',
+    'Hag':'Haggai','Zac':'Zechariah','Mal':'Malachi',
+    'Mt':'Matthew','Mc':'Mark','Lc':'Luke','Jn':'John',
+    'Hch':'Acts','Rom':'Romans','1 Cor':'1 Corinthians','2 Cor':'2 Corinthians',
+    'Gál':'Galatians','Ef':'Ephesians','Fil':'Philippians','Col':'Colossians',
+    '1 Tes':'1 Thessalonians','2 Tes':'2 Thessalonians',
+    '1 Tim':'1 Timothy','2 Tim':'2 Timothy','Tit':'Titus','Flm':'Philemon',
+    'Heb':'Hebrews','Sant':'James','1 Pe':'1 Peter','2 Pe':'2 Peter',
+    '1 Jn':'1 John','2 Jn':'2 John','3 Jn':'3 John','Jud':'Jude',
+    'Ap':'Revelation'
+  };
+  const VERSION = 'RVR1960';
+
+  function buildUrl(ref) {
+    const m = ref.match(/^(.+?)\s+(\d.*)$/);
+    let search;
+    if (m) {
+      const eng = BOOK_MAP[m[1].trim()] || m[1].trim();
+      search = eng + ' ' + m[2].trim();
+    } else {
+      search = ref;
+    }
+    return 'https://www.biblegateway.com/passage/?search=' +
+           encodeURIComponent(search) + '&version=' + VERSION;
+  }
+
+  function upgrade() {
+    document.querySelectorAll('span.ref').forEach(el => {
+      const ref = el.textContent.trim();
+      const a = document.createElement('a');
+      a.href = buildUrl(ref);
+      a.textContent = ref;
+      a.className = 'ref';
+      a.rel = 'noopener noreferrer';
+      a.title = 'Leer ' + ref + ' (RVR1960, BibleGateway)';
+      el.replaceWith(a);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', upgrade);
+  } else {
+    upgrade();
+  }
+})();
+</script>
+</body>
+</html>

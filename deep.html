@@ -136,36 +136,22 @@ Reglas de fuente, tono y audiencia (Equilibrio Pastoral y Racional):
  * Principio Organizador Único y Campo Semántico Unificado (OBLIGATORIO): Antes de redactar la primera fila, identifica el núcleo estructurante del texto temático (ej. Eclesiastés 4:12 → resistencia estructural, tensión, fibras trenzadas y anclaje en el Logos; Hechos 17:11 → calibración diaria de la conciencia frente a un patrón inmutable). Todas las metáforas del estudio —tanto en las "Imágenes Verbales (Word Picture)" de cada pregunta como en la "Metáfora de Alta Densidad" de la columna 6— DEBEN pertenecer a ese único dominio semántico coherente. Queda estrictamente prohibido mezclar metáforas inconexas entre filas.
  * Doble alcance (Pastoral/Familiar + Racional/Escéptico): En la columna 4 (epoje y desplegable) combina un tono cálido, elocuente y pastoral con la precisión fenomenológica de alto nivel. En las columnas de análisis (5 a 13), usa rigor lógico y sistémico con claridad humana (evitando jerga religiosa cerrada), presentando los principios bíblicos como verdades de vida verificables en la experiencia real (validación empírica ante la crisis) tanto para un profesional escéptico como para cualquier lector cotidiano.
  * Respaldo eidético en bloques sin cita: Si alguna pregunta no contiene citas explícitas, deduce y sintetiza la esencia eidética que corresponde a esa pregunta dentro del arco lógico del estudio.
-Reglas estrictas de formato TSV (BLINDAJE ANTI-CORTE):
- * Cero Markdown y cero bloques de código: NO envuelvas la salida en triple comilla invertida, NO uses sintaxis Markdown de enlaces ni énfasis (, *, #). Para dar formato interno usa exclusivamente etiquetas HTML limpias: 
-   , <strong>, <em>, <details>, <summary>, <ul>, <li>, <a>.
- * Una sola línea física por fila (CRÍTICO): Está terminantemente prohibido insertar saltos de línea dentro de una celda o entre etiquetas HTML. Asimismo, no uses tabulaciones dentro del contenido de una celda; usa tabulación únicamente como separador entre columnas.
- * Celdas limpias sin comillas envolventes: NO encierres el contenido de las celdas entre comillas dobles. Las únicas comillas dobles permitidas son las de los atributos HTML (href, target, rel, class).
- * Vínculos bíblicos obligatorios (HTML puro, sin Markdown): Toda referencia bíblica dentro del TSV (en cualquier columna, incluyendo el interior de <details>) debe usar exactamente este formato:
-   <a href="[https://www.biblegateway.com/passage/?search=BOOK+REF&version=RVR1960](https://www.biblegateway.com/passage/?search=BOOK+REF&version=RVR1960)" target="_blank" rel="noopener" class="ref-link">TEXTO_VISIBLE</a>
-   * BOOK = nombre completo del libro en inglés (Genesis, Exodus, Leviticus, Numbers, Deuteronomy, Joshua, Judges, Ruth, 1+Samuel, 2+Samuel, 1+Kings, 2+Kings, 1+Chronicles, 2+Chronicles, Ezra, Nehemiah, Esther, Job, Psalms, Proverbs, Ecclesiastes, Song+of+Solomon, Isaiah, Jeremiah, Lamentations, Ezekiel, Daniel, Hosea, Joel, Amos, Obadiah, Jonah, Micah, Nahum, Habakkuk, Zephaniah, Haggai, Zechariah, Malachi, Matthew, Mark, Luke, John, Acts, Romans, 1+Corinthians, 2+Corinthians, Galatians, Ephesians, Philippians, Colossians, 1+Thessalonians, 2+Thessalonians, 1+Timothy, 2+Timothy, Titus, Philemon, Hebrews, James, 1+Peter, 2+Peter, 1+John, 2+John, 3+John, Jude, Revelation).
-   * REF = capítulo:versículo tal como aparece (ej. 3:16, 8:5-6, 24:10,12).
-   * TEXTO_VISIBLE = referencia en español (ej. Juan 3:16, Romanos 8:5-6, 1 Corintios 3:9).
+Reglas estrictas de formato TSV (COMPATIBLE CON VISOR):
+ * Cero Markdown y cero bloques de código: NO envuelvas la salida en triple comilla invertida, NO uses sintaxis Markdown de enlaces ni énfasis. Para dar formato interno usa exclusivamente etiquetas HTML limpias: <br>, <strong>, <em>, <details>, <summary>, <ul>, <li>.
+ * Una sola línea física por fila (CRÍTICO): Está terminantemente prohibido insertar saltos de línea dentro de una celda o entre etiquetas HTML. No uses tabulaciones dentro del contenido de una celda; usa tabulación únicamente como separador entre columnas.
+ * Comillas envolventes en columnas de texto largo: Envuelve entre comillas dobles ("...") el contenido de las columnas de texto largo (columnas 4 a 8 y 11 a 13, además del título en META). En las columnas 9 y 10 usa comillas angulares «...».
+ * Referencias bíblicas limpias sin etiquetas <a>: Escribe las citas bíblicas en texto plano entre paréntesis —ej. (Juan 13:35; 1 Corintios 3:9)— sin etiquetas HTML <a> ni atributos con comillas dobles internas.
  * Granularidad óptima por fila (Máximo 3 preguntas): Divide el estudio en bloques temáticos compactos de 2 a 3 preguntas por fila como máximo (ej. 1A, 1B, 2A, 2B).
 Estructura exacta de filas:
  * Primera fila obligatoria (exactamente 3 columnas, 2 tabulaciones):
-   META + tabulación + Título principal del estudio en español + tabulación + Texto temático y eje estructural unificador en español
- * Filas de contenido (exactamente 13 columnas, 12 tabulaciones por fila; sin líneas vacías entre filas):
+   META + tabulación + "Título principal del estudio en español" + tabulación + Texto temático y eje estructural unificador en español
+ * Filas de contenido (exactamente 13 columnas, 12 tabulaciones por fila; separadas por una línea en blanco para facilitar la lectura del selector):
    * categoria: Solo uno de estos cuatro valores exactos en minúsculas: general, ser, hacer, mix.
    * badge: Etiqueta breve en mayúsculas (ej. DIMENSIÓN: SER • BLOQUE 1 (PREGS. 1–3)).
    * titulo_selector: Título numerado breve y claro para el menú desplegable (ej. 1. Arquitectura de crecimiento: del campo a la nación).
-   * epoje: Inventario narrativo/exegético puro en español cálido y accesible (limpio de etiquetas técnicas como [BLB] y sin nombres institucionales ni fechas modernas), seguido en la misma línea de <details><summary><strong>Micro-Análisis por Pregunta (Pregs. X–Y)</strong></summary><ul>...</ul></details> donde cada <li> analice una pregunta con esta estructura exacta separada por 
-     : <strong>Preg. X — [Pregunta]:</strong> [Exégesis directa]
-     • <em>Noesis / Noema:</em> [Postura intencional de la conciencia / Objeto constituido bajo prueba real]
-     • <em>Invariante Atómico:</em> «[Verdad universal verificable bajo presión o crisis]»
-     • <em>Imagen Verbal (Word Picture):</em> «[Contraste analógico A vs. B estrictamente dentro del Campo Semántico Unificado del estudio]»
-     • <em>Parábola o Paralelo Bíblico ([Cita]):</em> [Conexión transversal]
-     • <em>Clave Espiritual:</em> <strong>Lo Sagrado:</strong> ... | <strong>Lo Transformador:</strong> ... | <strong>Lo Eterno:</strong> ...
-   * noesis_noema: <strong>Noesis:</strong> ...
-     <strong>Noema:</strong> ... (postura intencional de la conciencia y el vínculo relacional con el Logos/Dios validado empíricamente ante la realidad).
-   * variacion: <strong>Accidente:</strong> ...
-     <strong>Colapso:</strong> ...
-     <strong>Metáfora de Alta Densidad:</strong> ... (analogía vívida extraída exclusivamente del Campo Semántico Unificado del estudio, mostrando cómo resiste la crisis).
+   * epoje: Inicia con "<strong>Inventario exegético:</strong> " seguido del inventario narrativo/exegético puro en español cálido y accesible (limpio de etiquetas técnicas como [BLB] y sin nombres institucionales ni fechas modernas), y en la misma línea <details><summary><strong>Micro-Análisis por Pregunta (Pregs. X–Y)</strong></summary><ul>...</ul></details> donde cada <li> analice una pregunta con esta estructura exacta separada por <br>: <strong>Preg. X — [Pregunta]:</strong> [Exégesis directa]<br>• <em>Noesis / Noema:</em> [Postura intencional de la conciencia / Objeto constituido bajo prueba real]<br>• <em>Invariante Atómico:</em> «[Verdad universal verificable bajo presión o crisis]»<br>• <em>Imagen Verbal (Word Picture):</em> «[Contraste analógico A vs. B estrictamente dentro del Campo Semántico Unificado del estudio]»<br>• <em>Parábola o Paralelo Bíblico ([Cita]):</em> [Conexión transversal]<br>• <em>Clave Espiritual:</em> <strong>Lo Sagrado:</strong> ... | <strong>Lo Transformador:</strong> ... | <strong>Lo Eterno:</strong> ...
+   * noesis_noema: <strong>Noesis:</strong> ...<br><strong>Noema:</strong> ... (postura intencional de la conciencia y el vínculo relacional con el Logos/Dios validado empíricamente ante la realidad).
+   * variacion: <strong>Accidente:</strong> ...<br><strong>Colapso:</strong> ...<br><strong>Metáfora de Alta Densidad:</strong> ... (analogía vívida extraída exclusivamente del Campo Semántico Unificado del estudio, mostrando cómo resiste la crisis).
    * tension: Dilema operativo contrastado (coherencia aparente en la calma frente a resistencia empírica bajo la crisis).
    * formula: Ley causal simbólica usando ⇒, ⇔, ∧ o ciclos relacionales (→), culminando siempre en una validación o resultado empírico observable.
    * aforismo: Invariante atómico portable de máxima densidad semántica entre comillas «...».
@@ -178,7 +164,10 @@ Cierre obligatorio:
 Control de flujo y paginación (OBLIGATORIO):
  * Entrega el TSV directamente como texto plano limpio, sin saludos, introducciones ni explicaciones antes o después.
  * Límite estricto por turno (Máximo 3 filas): Entrega ÚNICAMENTE 3 filas completas por respuesta (ej. Turno 1: fila META + 2 filas de bloques; Turno 2: siguientes 3 filas, etc.).
- * Punto de pausa limpio: Detente siempre al terminar una fila completa (nunca a mitad de una celda) y escribe en una línea nueva al final únicamente: [PAUSA — Escribe "continúa" para las siguientes filas].`;
+ * Punto de pausa limpio: Detente siempre al terminar una fila completa (nunca a mitad de una celda) y escribe en una línea nueva al final únicamente: [PAUSA — Escribe "continúa" para las siguientes filas].
+ * Al recibir "continúa", retoma exactamente desde la fila siguiente sin repetir encabezados ni las filas ya entregadas.
+[Pega aquí el texto completo del estudio hasta la última pregunta y el recuadro final]
+`;
 studyMap = [];
 let studyMeta = { title: '', themeScripture: '', focusBox: '', finalBox: '' };
 

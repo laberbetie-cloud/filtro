@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#05070d">
+<title>Puente pedagógico · De la física del poste-manantial al Logos bíblico</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: #05070d; color: #eaf6ff;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
+  }
+  .page { max-width: 980px; margin: 0 auto; padding: 28px 20px 44px; }
+  header {
+    border-bottom: 1px solid rgba(120,200,255,.22);
+    padding-bottom: 18px; margin-bottom: 24px;
+  }
+  h1 { font-size: 22px; font-weight: 700; margin: 0 0 6px; letter-spacing: -.01em; line-height: 1.25; }
+  .subtitle { font-size: 14px; color: #9dc4e6; margin: 0; }
+  .kicker {
+    font-size: 11px; text-transform: uppercase; letter-spacing: .12em;
+    color: #6fe3ff; margin-bottom: 8px;
+  }
+  h2 {
+    font-size: 16px; font-weight: 600; margin: 28px 0 12px;
+    color: #b9e4ff; display: flex; align-items: center; gap: 8px;
+  }
+  h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: rgba(110,220,255,.15);
+    border: 1px solid rgba(110,220,255,.35);
+    font-size: 11px; color: #6fe3ff;
+    flex-shrink: 0;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 10px;
+  }
+  table {
+    width: 100%; border-collapse: collapse; font-size: 12.5px;
+    background: rgba(8,18,32,.5); overflow: hidden;
+    border: 1px solid rgba(120,200,255,.15);
+    min-width: 520px;
+  }
+  th, td {
+    padding: 10px 12px; text-align: left; vertical-align: top;
+    border-bottom: 1px solid rgba(120,200,255,.10);
+  }
+  th {
+    background: rgba(30,70,120,.35); color: #cfe4ff;
+    font-weight: 600; font-size: 11.5px;
+    text-transform: uppercase; letter-spacing: .04em;
+  }
+  tr:last-child td { border-bottom: none; }
+  td:first-child { color: #eaf6ff; font-weight: 500; }
+  .ref {
+    display: inline-block; font-family: ui-monospace, Menlo, monospace;
+    font-size: 11px; color: #6fe3ff;
+    background: rgba(110,220,255,.10);
+    padding: 1px 6px; border-radius: 4px; margin: 1px 2px 1px 0;
+    white-space: nowrap;
+  }
+  .guarda { color: #ffb86f; font-size: 12px; }
+  ul.list {
+    list-style: none; padding: 0; margin: 0;
+    display: grid; gap: 8px;
+  }
+  ul.list li {
+    background: rgba(8,18,32,.5);
+    border: 1px solid rgba(120,200,255,.12);
+    border-left: 3px solid #6fe3ff;
+    padding: 10px 14px; border-radius: 6px;
+    font-size: 13px;
+  }
+  ul.list li b { color: #eaf6ff; }
+  ul.warn li { border-left-color: #ff9d6f; }
+  ol.steps {
+    padding-left: 0; list-style: none; counter-reset: step;
+    display: grid; gap: 10px;
+  }
+  ol.steps li {
+    counter-increment: step; position: relative;
+    padding: 10px 14px 10px 46px;
+    background: rgba(8,18,32,.5);
+    border: 1px solid rgba(120,200,255,.12);
+    border-radius: 8px; font-size: 13px;
+  }
+  ol.steps li::before {
+    content: counter(step);
+    position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+    width: 24px; height: 24px; border-radius: 50%;
+    background: rgba(110,220,255,.15);
+    border: 1px solid rgba(110,220,255,.4);
+    color: #6fe3ff; font-size: 12px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .note {
+    font-size: 12px; color: #8fb0cc; margin-top: 14px;
+    padding: 12px 14px; background: rgba(8,18,32,.35);
+    border-radius: 8px; border: 1px dashed rgba(120,200,255,.2);
+  }
+  .footnote {
+    font-size: 11.5px; color: #8fb0cc; margin-top: 10px;
+    padding: 10px 12px; background: rgba(8,18,32,.28);
+    border-radius: 6px; border-left: 2px solid #ffb86f;
+  }
+  .footnote b { color: #ffcf9f; }
+  footer {
+    margin-top: 36px; padding-top: 18px;
+    border-top: 1px solid rgba(120,200,255,.15);
+    font-size: 11.5px; color: #7a9ab8; text-align: center;
+  }
+  /* ===== Vínculos bíblicos ===== */
+  a.ref, a.ref:visited {
+    color: #6fe3ff;
+    text-decoration: none;
+    cursor: pointer;
+    border-bottom: 1px dotted rgba(110,220,255,.45);
+    transition: background .15s ease, border-color .15s ease, color .15s ease;
+    -webkit-tap-highlight-color: rgba(110,220,255,.25);
+  }
+  a.ref:hover, a.ref:focus-visible, a.ref:active {
+    background: rgba(110,220,255,.25);
+    color: #eaf6ff;
+    border-bottom-color: #6fe3ff;
+    outline: none;
+  }
+  a.ref:hover::after, a.ref:focus-visible::after {
+    content: ' ↗';
+    font-size: 9px;
+    opacity: .75;
+  }
+  a.ref:focus-visible {
+    outline: 2px solid #6fe3ff;
+    outline-offset: 2px;
+  }
+  @media (max-width: 640px) {
+    .page { padding: 20px 14px 34px; }
+    h1 { font-size: 19px; }
+    h2 { font-size: 15px; }
+    table { font-size: 11.5px; min-width: 480px; }
+    th, td { padding: 8px 9px; }
+    ul.list li { font-size: 12.5px; }
+    ol.steps li { font-size: 12.5px; }
+    a.ref {
+      padding: 3px 7px;
+      display: inline-block;
+      margin: 2px 3px 2px 0;
+    }
+  }
+  @media print {
+    body { background: #fff; color: #111; }
+    .page { padding: 20px; }
+    h1, td:first-child, ul.list li b { color: #111; }
+    h2 { color: #1a4a7a; }
+    .subtitle, .note, footer { color: #555; }
+    table, ul.list li, ol.steps li { background: #fff; border-color: #ccc; }
+    th { background: #e8f0f8; color: #1a4a7a; }
+    .ref, a.ref, a.ref:visited { background: #e8f0f8; color: #1a4a7a; border-bottom: none; }
+    .guarda { color: #b85a1a; }
+    ul.warn li { border-left-color: #c05020; }
+    .footnote { background: #f6f8fa; color: #444; }
+    a.ref:hover::after, a.ref:focus-visible::after { content: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="kicker">Puente pedagógico</div>
+    <h1>De la física del poste-manantial al Logos bíblico</h1>
+    <p class="subtitle">Cómo inducir el sistema teológico de la Escritura desde la analogía física, sin caer en antropomorfismos morales.</p>
+  </header>
+
+  <h2><span class="num">1</span> Tabla de correspondencia</h2>
+  <div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Elemento físico</th>
+        <th>Categoría Logos / sistémica</th>
+        <th>Texto bíblico</th>
+        <th>Salvaguarda anti-antropomórfica</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Poste (sostén fijo)</td>
+        <td>Hub estructural: el ser no se sostiene a sí mismo</td>
+        <td><span class="ref">Col 1:17</span><span class="ref">Hech 17:28</span><span class="ref">Heb 1:3</span></td>
+        <td class="guarda">No es «castigo» ni «premio»: es condición de existencia.</td>
+      </tr>
+      <tr>
+        <td>Manantial en la base</td>
+        <td>Origen único del flujo: el mismo eje es fuente</td>
+        <td><span class="ref">Jn 4:14</span><span class="ref">Jn 7:38-39</span><span class="ref">Ap 22:1</span></td>
+        <td class="guarda">El agua no es «recompensa»: es la vida del eje mismo.</td>
+      </tr>
+      <tr>
+        <td>Río / campo vectorial</td>
+        <td>Logos: gradiente de sentido que atrae sin coaccionar</td>
+        <td><span class="ref">Jn 1:1-3</span><span class="ref">Heb 1:3</span><span class="ref">Col 1:16-17</span></td>
+        <td class="guarda">El campo no «ordena»: orienta; no hay voz que mande.</td>
+      </tr>
+      <tr>
+        <td>Veleta / pivote</td>
+        <td>Consciencia anclada: existir es estar vinculado</td>
+        <td><span class="ref">Gén 1:26-27</span><span class="ref">Gén 2:7</span><span class="ref">Rom 8:16</span></td>
+        <td class="guarda">La conexión no se gana ni se pierde: es constitutiva.</td>
+      </tr>
+      <tr>
+        <td>Ángulo de la veleta</td>
+        <td>Intencionalidad: dirección de la atención y la voluntad</td>
+        <td><span class="ref">Rom 8:5-6</span><span class="ref">Col 3:2</span><span class="ref">Fil 2:5</span><span class="ref">Mt 6:21</span></td>
+        <td class="guarda">No es «obediencia / desobediencia»: es orientación.</td>
+      </tr>
+      <tr>
+        <td>Paralela al flujo (0°)</td>
+        <td>Resonancia estructural: paz, fluidez, claridad</td>
+        <td><span class="ref">Is 26:3</span><span class="ref">Fil 4:7</span><span class="ref">Jn 14:27</span><span class="ref">Rom 8:6</span></td>
+        <td class="guarda">No es «premio»: es física relacional.</td>
+      </tr>
+      <tr>
+        <td>De costado o contra flujo</td>
+        <td>Fricción autogenerada: turbulencia, desgaste</td>
+        <td><span class="ref">Rom 7:18-24</span><span class="ref">Gál 5:17</span><span class="ref">Sant 1:14-15</span></td>
+        <td class="guarda">No es «castigo divino»: es remar contra el gradiente.</td>
+      </tr>
+      <tr>
+        <td>Pivote que gira 360°</td>
+        <td>Libertad real, pero no autonomía absoluta</td>
+        <td><span class="ref">Deut 30:19</span><span class="ref">Jos 24:15</span></td>
+        <td class="guarda">La libertad no anula el vínculo; lo expresa.</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2><span class="num">2</span> Salvaguardas anti-antropomórficas</h2>
+  <ul class="list">
+    <li><b>Santiago 1:13-17.</b> «Nadie diga que es tentado por Dios.» El desgaste no es acción divina: es consecuencia estructural. <span class="ref">Sant 1:13-17</span></li>
+    <li><b>Romanos 1:24-28.</b> «Dios los entregó a…» Lectura como <i>dejó actuar la fricción</i>, no como castigo emocional. <span class="ref">Rom 1:24-28</span></li>
+    <li><b>Romanos 1:18.</b> «La ira de Dios se revela…» Lectura estructural: el gradiente mismo se revela contra la desalineación; no es sentimiento. <span class="ref">Rom 1:18</span></li>
+    <li><b>Lucas 15.</b> El padre no golpea: el hijo se desgasta en la desalineación y vuelve al eje. <span class="ref">Lc 15</span></li>
+    <li><b>Gálatas 6:7-8.</b> «Lo que sembrare, eso segará.» Consecuencia estructural, no recompensa / castigo divino. <span class="ref">Gál 6:7-8</span></li>
+    <li><b>Juan 3:19-20.</b> «La condenación es esta: la luz vino al mundo y los hombres amaron más las tinieblas.» La condenación es la desalineación misma. <span class="ref">Jn 3:19-20</span></li>
+  </ul>
+
+  <div class="footnote">
+    <b>Precisión sobre <span class="ref">Romanos 1:18</span> y <span class="ref">Romanos 1:24-28</span>.</b> Esta lectura <i>no niega</i> la realidad de la ira de Dios ni el juicio retributivo que otras tradiciones leen en el texto. La <i>reubica</i>: el gradiente mismo se revela contra la desalineación —«se revela» es presente pasivo, como se revela un gradiente físico—, no como emoción reactiva de Dios. Hay tradiciones (reformada, católica, ortodoxa) que leen ahí juicio retributivo real y personal; la hoja propone leerlo estructuralmente sin negar esa lectura, sino mostrando que el mecanismo del texto es compatible con ambas: la ira <i>se revela</i>, no <i>se desata</i>. Si su audiencia incluye personas formadas en esas tradiciones, conviene anticipar la objeción y ofrecer ambas lecturas como complementarias, no excluyentes.
+  </div>
+
+  <h2><span class="num">3</span> Tiempo, eternidad y activación inmediata</h2>
+
+  <p style="font-size:13px; color:#b9dfff; margin:0 0 12px;">
+    Premisa: Dios es eterno (<span class="ref">Sal 90:2</span><span class="ref">Is 57:15</span><span class="ref">2 Pe 3:8</span>). No hay en Él antes ni después. Por tanto, lo que en la economía divina (<i>oikonomía</i>) está cumplido, está cumplido <i>ya</i>, no en un futuro que Dios espera. Pero nuestra experiencia es temporal. Esa asimetría explica la tensión «ya / todavía no».
+  </p>
+
+  <div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Pasaje</th>
+        <th>Tiempo verbal (griego)</th>
+        <th>Desde la economía divina</th>
+        <th>Desde nuestra recepción</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Jn 5:24 «ha pasado de muerte a vida»</td>
+        <td>perfecto (μεταβέβηκεν)</td>
+        <td>ya consumado</td>
+        <td>se recibe en el creer</td>
+      </tr>
+      <tr>
+        <td>2 Cor 5:17 «nueva criatura es»</td>
+        <td>perfecto (γέγονεν) «ha llegado a ser»</td>
+        <td>ya consumado</td>
+        <td>se manifiesta en el andar</td>
+      </tr>
+      <tr>
+        <td>Ef 2:6 «nos hizo sentar»</td>
+        <td>aoristo (συνεκάθισεν)</td>
+        <td>hecho puntual, ya realizado</td>
+        <td>se experimenta por fe</td>
+      </tr>
+      <tr>
+        <td>Rom 8:30 «justificó, glorificó»</td>
+        <td>cadena de aoristos</td>
+        <td>toda la cadena vista como cumplida</td>
+        <td>se despliega en el tiempo</td>
+      </tr>
+      <tr>
+        <td>Hech 3:19 «para que sean borrados»</td>
+        <td>aoristo pasivo (ἐξαλειφθῆναι)</td>
+        <td>no es futuro: propósito / resultado</td>
+        <td>se recibe al arrepentirse</td>
+      </tr>
+      <tr>
+        <td>Jos 24:15 «serviremos a Jehová»</td>
+        <td>futuro (δουλεύσομεν)</td>
+        <td>la orientación ya está fijada en la veleta</td>
+        <td>se ejecuta día a día</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <ul class="list" style="margin-top:14px;">
+    <li><b>La veleta y el tiempo.</b> El ángulo de la veleta se fija en el instante en que la consciencia se orienta. El río no espera: fluye. Lo que en el tiempo llamamos «proceso» es la manifestación progresiva de un ángulo que, desde el eje, ya está determinado.</li>
+    <li><b>El tiempo como medio de comprensión.</b> El tiempo no retrasa a Dios: es la condición de nuestra comprensión y de nuestra libertad. Lo que desde el eje es instantáneo, desde la veleta es recepción y despliegue.</li>
+    <li><b>Tensión «ya / todavía no».</b> <span class="ref">Rom 8:23</span> «gemimos esperando»; <span class="ref">Fil 3:12</span> «no que ya lo haya alcanzado». El «ya» es real desde Dios; el «todavía no» es real desde nosotros.</li>
+    <li><b>Salvaguarda.</b> Afirmar la activación inmediata desde la economía divina no anula la historia ni la responsabilidad. Anula, eso sí, la imagen de un Dios que <i>espera</i> a ver qué pasa. La veleta gira en el tiempo; el campo no.</li>
+  </ul>
+
+  <div class="footnote">
+    <b>Nota sobre la fuente.</b> La intuición de que «el tiempo es el medio del entendimiento» resuena con formulaciones de tradiciones sapienciales y contemplativas (entre ellas, comentarios atribuidos a Osho). La hoja la recoge como <i>intuición pedagógica</i>, no como autoridad doctrinal: lo que se afirma es la asimetría entre la eternidad divina y la temporalidad humana, sostenida por los textos y los tiempos verbales citados, no por la fuente.
+  </div>
+
+  <h2><span class="num">4</span> Cómo inducir (cinco pasos)</h2>
+  <ol class="steps">
+    <li>Mostrar la física (los dos HTML), <b>sin nombrar teología</b>: poste-manantial, río, veleta.</li>
+    <li>Preguntar: «¿El río castiga al barco que se pone de costado?» — la respuesta es <i>no, es física relacional</i>.</li>
+    <li>Introducir el vocabulario logos: <b>sostén</b>, <b>gradiente</b>, <b>intencionalidad</b>, <b>resonancia / fricción</b>.</li>
+    <li>Leer los textos bíblicos como <b>descripciones del mismo mecanismo</b>, no como moralismo. Añadir la sección de tiempo: la economía divina no espera.</li>
+    <li>Protocolo de tres pasos: <b>detectar la fricción</b>, <b>reconocer el campo</b>, <b>reorientar el vector</b>.</li>
+  </ol>
+
+  <h2><span class="num">5</span> Lo que NO se está diciendo</h2>
+  <ul class="list warn">
+    <li><b>No es panteísmo:</b> el poste no es «todo», es eje; el río no es Dios, es su corriente de sentido.</li>
+    <li><b>No es que Dios «castigue»:</b> la fricción es estructural; el poste nunca suelta ni golpea.</li>
+    <li><b>No es que la libertad sea ilusoria:</b> la veleta gira libremente, pero no se suelta del pivote.</li>
+    <li><b>No es que la alineación sea «premio»:</b> es resonancia con el gradiente.</li>
+    <li><b>No es que el desalineado «se pierda del todo»:</b> el poste nunca suelta; la conexión es constitutiva.</li>
+    <li><b>No es que el «ya» anule la historia:</b> la activación inmediata es real desde la economía divina; la recepción y el despliegue son reales desde nuestra temporalidad.</li>
+  </ul>
+
+  <div class="note">
+    <b>Uso sugerido:</b> esta hoja acompaña a los dos HTML anteriores. Primero se muestra la física; luego se lee esta tabla como traducción; finalmente se abren los textos bíblicos con la salvaguarda anti-antropomórfica ya instalada en la mente del aprendiz. La inducción funciona porque el aprendiz ya <i>sintió</i> la diferencia entre castigo y fricción antes de que se le nombre teología. La sección 3 añade el eje temporal: la economía divina no espera, la veleta sí.
+  </div>
+
+  <footer>
+    Hoja de puente pedagógico · Acompaña a «Poste-manantial, río y veleta» y «¿Qué es una veleta?»
+  </footer>
+
+</div>
+
+<script>
+(() => {
+  const BOOK_MAP = {
+    'Gén':'Genesis','Éx':'Exodus','Lev':'Leviticus','Núm':'Numbers',
+    'Deut':'Deuteronomy','Jos':'Joshua','Jue':'Judges','Rut':'Ruth',
+    '1 Sam':'1 Samuel','2 Sam':'2 Samuel','1 Re':'1 Kings','2 Re':'2 Kings',
+    '1 Cr':'1 Chronicles','2 Cr':'2 Chronicles','Esd':'Ezra','Neh':'Nehemiah',
+    'Est':'Esther','Job':'Job','Sal':'Psalm','Prov':'Proverbs',
+    'Ecl':'Ecclesiastes','Cant':'Song of Solomon','Is':'Isaiah','Jer':'Jeremiah',
+    'Lam':'Lamentations','Ez':'Ezekiel','Dan':'Daniel','Os':'Hosea',
+    'Joel':'Joel','Am':'Amos','Abd':'Obadiah','Jon':'Jonah',
+    'Miq':'Micah','Nah':'Nahum','Hab':'Habakkuk','Sof':'Zephaniah',
+    'Hag':'Haggai','Zac':'Zechariah','Mal':'Malachi',
+    'Mt':'Matthew','Mc':'Mark','Lc':'Luke','Jn':'John',
+    'Hch':'Acts','Rom':'Romans','1 Cor':'1 Corinthians','2 Cor':'2 Corinthians',
+    'Gál':'Galatians','Ef':'Ephesians','Fil':'Philippians','Col':'Colossians',
+    '1 Tes':'1 Thessalonians','2 Tes':'2 Thessalonians',
+    '1 Tim':'1 Timothy','2 Tim':'2 Timothy','Tit':'Titus','Flm':'Philemon',
+    'Heb':'Hebrews','Sant':'James','1 Pe':'1 Peter','2 Pe':'2 Peter',
+    '1 Jn':'1 John','2 Jn':'2 John','3 Jn':'3 John','Jud':'Jude',
+    'Ap':'Revelation',
+    'Romanos':'Romans','Salmos':'Psalm','Isaías':'Isaiah',
+    'Santiago':'James','Gálatas':'Galatians','Lucas':'Luke',
+    'Hechos':'Acts','Hebreos':'Hebrews','Apocalipsis':'Revelation',
+    'Génesis':'Genesis','Éxodo':'Exodus','Juan':'John','Mateo':'Matthew'
+  };
+  const VERSION = 'RVR1960';
+
+  function buildUrl(ref) {
+    const m = ref.match(/^(.+?)\s+(\d.*)$/);
+    let search;
+    if (m) {
+      const eng = BOOK_MAP[m[1].trim()] || m[1].trim();
+      search = eng + ' ' + m[2].trim();
+    } else {
+      search = ref;
+    }
+    return 'https://www.biblegateway.com/passage/?search=' +
+           encodeURIComponent(search) + '&version=' + VERSION;
+  }
+
+  function upgrade() {
+    document.querySelectorAll('span.ref').forEach(el => {
+      const ref = el.textContent.trim();
+      const a = document.createElement('a');
+      a.href = buildUrl(ref);
+      a.textContent = ref;
+      a.className = 'ref';
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.title = 'Leer ' + ref + ' (RVR1960, BibleGateway)';
+      el.replaceWith(a);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', upgrade);
+  } else {
+    upgrade();
+  }
+})();
+</script>
+
+</body>
+</html>

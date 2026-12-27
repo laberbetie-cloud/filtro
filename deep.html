@@ -137,7 +137,14 @@ Reglas de fuente, tono y audiencia (Equilibrio Pastoral y Racional):
 - Respaldo eidético en bloques sin cita: Si alguna pregunta no contiene citas explícitas, deduce y sintetiza la esencia eidética que corresponde a esa pregunta dentro del arco lógico del estudio.
 
 Reglas estrictas de formato TSV (13 columnas exactas por fila):
-- Prohibido usar Markdown o saltos de línea dentro de las celdas: Para dar formato interno usa exclusivamente etiquetas HTML (<br>, <strong>, <em>, <details>, <summary>, <ul>, <li>, <hr>). Esto evita que el bloque de código TSV se corte antes de terminar.
+- Prohibido usar Markdown o saltos de línea dentro de las celdas: Para dar formato interno usa exclusivamente etiquetas HTML (<br>, <strong>, <em>, <details>, <summary>, <ul>, <li>, <hr>, <a>). Esto evita que el bloque de código TSV se corte antes de terminar.
+- Vínculos bíblicos obligatorios: Toda referencia bíblica dentro del TSV (en cualquier columna, tanto en el cuerpo como dentro de los <details> del micro-análisis) debe ser un enlace HTML a Bible Gateway con este formato exacto: <a href="https://www.biblegateway.com/passage/?search=BOOK+REF&version=RVR1960" target="_blank" rel="noopener" class="ref-link">TEXTO_VISIBLE</a>
+  * BOOK = nombre completo del libro en inglés (Genesis, Exodus, Leviticus, Numbers, Deuteronomy, Joshua, Judges, Ruth, 1 Samuel, 2 Samuel, 1 Kings, 2 Kings, 1 Chronicles, 2 Chronicles, Ezra, Nehemiah, Esther, Job, Psalms, Proverbs, Ecclesiastes, Song of Solomon, Isaiah, Jeremiah, Lamentations, Ezekiel, Daniel, Hosea, Joel, Amos, Obadiah, Jonah, Micah, Nahum, Habakkuk, Zephaniah, Haggai, Zechariah, Malachi, Matthew, Mark, Luke, John, Acts, Romans, 1 Corinthians, 2 Corinthians, Galatians, Ephesians, Philippians, Colossians, 1 Thessalonians, 2 Thessalonians, 1 Timothy, 2 Timothy, Titus, Philemon, Hebrews, James, 1 Peter, 2 Peter, 1 John, 2 John, 3 John, Jude, Revelation)
+  * REF = capítulo:versículo tal como aparece en la referencia (ej. 3:16, 8:5-6, 8:23,28)
+  * Espacios en BOOK se reemplazan por '+' en la URL (ej. 1+Corinthians, 2+Timothy)
+  * TEXTO_VISIBLE = la referencia tal como se escribe en español (ej. Juan 3:16, Romanos 8:5-6, 1 Corintios 5:17, Colosenses 1:17)
+  * Ejemplos: <a href="https://www.biblegateway.com/passage/?search=John+3:16&version=RVR1960" target="_blank" rel="noopener" class="ref-link">Juan 3:16</a> · <a href="https://www.biblegateway.com/passage/?search=Romans+8:5-6&version=RVR1960" target="_blank" rel="noopener" class="ref-link">Romanos 8:5-6</a> · <a href="https://www.biblegateway.com/passage/?search=1+Corinthians+5:17&version=RVR1960" target="_blank" rel="noopener" class="ref-link">1 Corintios 5:17</a>
+  * El <a> puede anidarse dentro de <strong> o <em> sin problema.
 - Granularidad óptima por fila (Máximo 3 preguntas): Divide el estudio en bloques temáticos compactos de 2 a 3 preguntas por fila como máximo (ej. 1A, 1B, 2A, 2B). Esto garantiza que cada línea TSV sea ligera, evita cortes en el renderizador al copiar y mantiene una lectura ágil en cada tarjeta.
 - Primera fila obligatoria (Metadatos):
   META\tTítulo principal del estudio en español\tTexto temático y referencia bíblica en español
@@ -157,8 +164,7 @@ Reglas estrictas de formato TSV (13 columnas exactas por fila):
   13. eterno: Dimensión de Lo Eterno (fruto relacional y esperanza perdurable).
 
 Cierre obligatorio:
-- En la última fila (general), incluye el Invariante Atómico Global en la columna 9, las conexiones transversales con otros estudios clave en la columna 10 y, en la columna 4, el resumen de cierre con el desplegable de las últimas preguntas (aplicando la misma ficha fenomenológica) más las respuestas completas al recuadro final (How Would You Answer?).`;
-let studyMap = [];
+- En la última fila (general), incluye el Invariante Atómico Global en la columna 9, las conexiones transversales con otros estudios clave en la columna 10 y, en la columna 4, el resumen de cierre con el desplegable de las últimas preguntas (aplicando la misma ficha fenomenológica) más las respuestas completas al recuadro final (How Would You Answer?).`;let studyMap = [];
 let studyMeta = { title: '', themeScripture: '', focusBox: '', finalBox: '' };
 
 const BOOK_MAP = {

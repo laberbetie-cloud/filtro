@@ -432,7 +432,10 @@
             padding-top: 14px;
         }
 
-        /* ===== Vínculos bíblicos a Bible Gateway ===== */
+        /* ===== Vínculos bíblicos (universal) ===== */
+        .card a,
+        .subtitle a,
+        .filter-legend a,
         a.ref-link {
             color: #2563eb;
             text-decoration: none;
@@ -440,6 +443,13 @@
             -webkit-tap-highlight-color: rgba(37, 99, 235, .2);
             transition: background .15s ease, border-color .15s ease, color .15s ease;
         }
+        .card a:hover,
+        .card a:active,
+        .card a:focus-visible,
+        .subtitle a:hover,
+        .subtitle a:focus-visible,
+        .filter-legend a:hover,
+        .filter-legend a:focus-visible,
         a.ref-link:hover,
         a.ref-link:active,
         a.ref-link:focus-visible {
@@ -448,25 +458,33 @@
             border-bottom-color: #2563eb;
             outline: none;
         }
-        a.ref-link:hover::after,
-        a.ref-link:focus-visible::after {
+        .card a:hover::after,
+        .card a:focus-visible::after,
+        .subtitle a:hover::after,
+        .filter-legend a:hover::after,
+        a.ref-link:hover::after {
             content: ' ↗';
             font-size: 9px;
             opacity: .7;
         }
-        a.ref-link:focus-visible {
+        a.ref-link:focus-visible,
+        .card a:focus-visible,
+        .subtitle a:focus-visible,
+        .filter-legend a:focus-visible {
             outline: 2px solid #2563eb;
             outline-offset: 2px;
         }
         @media print {
-            a.ref-link,
-            a.ref-link:visited {
+            .card a,
+            .subtitle a,
+            .filter-legend a,
+            a.ref-link {
                 color: #1a4a7a;
                 background: #e8f0f8;
                 border-bottom: none;
             }
-            a.ref-link:hover::after,
-            a.ref-link:focus-visible::after { content: none; }
+            .card a:hover::after,
+            a.ref-link:hover::after { content: none; }
         }
     </style>
 </head>
@@ -547,8 +565,193 @@ const STORAGE_KEY = 'fenomenologia_biblioteca_v2';
 let library = {};
 let activeId = '';
 
+/* ===== Mapa de libros en español → nombre Bible Gateway ===== */
+const BOOK_ES_TO_EN = {
+    // Antiguo Testamento
+    'Génesis': 'Genesis', 'Genesis': 'Genesis', 'Gén': 'Genesis', 'Gen': 'Genesis', 'Gn': 'Genesis',
+    'Éxodo': 'Exodus', 'Exodo': 'Exodus', 'Éx': 'Exodus', 'Ex': 'Exodus', 'Exo': 'Exodus',
+    'Levítico': 'Leviticus', 'Levitico': 'Leviticus', 'Lev': 'Leviticus', 'Lv': 'Leviticus',
+    'Números': 'Numbers', 'Numeros': 'Numbers', 'Núm': 'Numbers', 'Num': 'Numbers', 'Nm': 'Numbers',
+    'Deuteronomio': 'Deuteronomy', 'Deut': 'Deuteronomy', 'Dt': 'Deuteronomy',
+    'Josué': 'Joshua', 'Josue': 'Joshua', 'Jos': 'Joshua',
+    'Jueces': 'Judges', 'Jue': 'Judges', 'Jc': 'Judges',
+    'Rut': 'Ruth', 'Rt': 'Ruth',
+    '1 Samuel': '1 Samuel', '1 Sam': '1 Samuel', '1 S': '1 Samuel',
+    '2 Samuel': '2 Samuel', '2 Sam': '2 Samuel', '2 S': '2 Samuel',
+    '1 Reyes': '1 Kings', '1 Re': '1 Kings', '1 R': '1 Kings',
+    '2 Reyes': '2 Kings', '2 Re': '2 Kings', '2 R': '2 Kings',
+    '1 Crónicas': '1 Chronicles', '1 Cronicas': '1 Chronicles', '1 Cr': '1 Chronicles', '1 Cró': '1 Chronicles',
+    '2 Crónicas': '2 Chronicles', '2 Cronicas': '2 Chronicles', '2 Cr': '2 Chronicles', '2 Cró': '2 Chronicles',
+    'Esdras': 'Ezra', 'Esd': 'Ezra',
+    'Nehemías': 'Nehemiah', 'Nehemias': 'Nehemiah', 'Neh': 'Nehemiah',
+    'Ester': 'Esther', 'Est': 'Esther',
+    'Job': 'Job',
+    'Salmos': 'Psalms', 'Salmo': 'Psalms', 'Sal': 'Psalms', 'Sl': 'Psalms',
+    'Proverbios': 'Proverbs', 'Prov': 'Proverbs', 'Pr': 'Proverbs',
+    'Eclesiastés': 'Ecclesiastes', 'Eclesiastes': 'Ecclesiastes', 'Ecl': 'Ecclesiastes', 'Ec': 'Ecclesiastes',
+    'Cantares': 'Song of Solomon', 'Cantar de los Cantares': 'Song of Solomon', 'Cant': 'Song of Solomon', 'Ct': 'Song of Solomon',
+    'Isaías': 'Isaiah', 'Isaias': 'Isaiah', 'Is': 'Isaiah', 'Isa': 'Isaiah',
+    'Jeremías': 'Jeremiah', 'Jeremias': 'Jeremiah', 'Jer': 'Jeremiah', 'Jr': 'Jeremiah',
+    'Lamentaciones': 'Lamentations', 'Lam': 'Lamentations',
+    'Ezequiel': 'Ezekiel', 'Eze': 'Ezekiel', 'Ez': 'Ezekiel',
+    'Daniel': 'Daniel', 'Dan': 'Daniel', 'Dn': 'Daniel',
+    'Oseas': 'Hosea', 'Os': 'Hosea',
+    'Joel': 'Joel', 'Jl': 'Joel',
+    'Amós': 'Amos', 'Amos': 'Amos', 'Am': 'Amos',
+    'Obadías': 'Obadiah', 'Obadias': 'Obadiah', 'Abd': 'Obadiah',
+    'Jonás': 'Jonah', 'Jonas': 'Jonah', 'Jon': 'Jonah',
+    'Miqueas': 'Micah', 'Miq': 'Micah', 'Mi': 'Micah',
+    'Nahúm': 'Nahum', 'Nahum': 'Nahum', 'Nah': 'Nahum', 'Na': 'Nahum',
+    'Habacuc': 'Habakkuk', 'Hab': 'Habakkuk',
+    'Sofonías': 'Zephaniah', 'Sofonias': 'Zephaniah', 'Sof': 'Zephaniah', 'Sf': 'Zephaniah',
+    'Hageo': 'Haggai', 'Hag': 'Haggai', 'Ag': 'Haggai',
+    'Zacarías': 'Zechariah', 'Zacarias': 'Zechariah', 'Zac': 'Zechariah', 'Za': 'Zechariah',
+    'Malaquías': 'Malachi', 'Malaquias': 'Malachi', 'Mal': 'Malachi', 'Ml': 'Malachi',
+    // Nuevo Testamento
+    'Mateo': 'Matthew', 'Mat': 'Matthew', 'Mt': 'Matthew',
+    'Marcos': 'Mark', 'Mc': 'Mark', 'Mr': 'Mark', 'Mrk': 'Mark',
+    'Lucas': 'Luke', 'Lc': 'Luke', 'Lu': 'Luke', 'Luk': 'Luke',
+    'Juan': 'John', 'Jn': 'John', 'Jhn': 'John',
+    'Hechos': 'Acts', 'Hch': 'Acts', 'Act': 'Acts',
+    'Romanos': 'Romans', 'Rom': 'Romans', 'Ro': 'Romans',
+    '1 Corintios': '1 Corinthians', '1 Cor': '1 Corinthians', '1 Co': '1 Corinthians',
+    '2 Corintios': '2 Corinthians', '2 Cor': '2 Corinthians', '2 Co': '2 Corinthians',
+    'Gálatas': 'Galatians', 'Galatas': 'Galatians', 'Gál': 'Galatians', 'Gal': 'Galatians', 'Ga': 'Galatians',
+    'Efesios': 'Ephesians', 'Ef': 'Ephesians', 'Eph': 'Ephesians',
+    'Filipenses': 'Philippians', 'Fil': 'Philippians', 'Flp': 'Philippians', 'Phl': 'Philippians',
+    'Colosenses': 'Colossians', 'Col': 'Colossians',
+    '1 Tesalonicenses': '1 Thessalonians', '1 Tes': '1 Thessalonians', '1 Ts': '1 Thessalonians',
+    '2 Tesalonicenses': '2 Thessalonians', '2 Tes': '2 Thessalonians', '2 Ts': '2 Thessalonians',
+    '1 Timoteo': '1 Timothy', '1 Tim': '1 Timothy', '1 Ti': '1 Timothy',
+    '2 Timoteo': '2 Timothy', '2 Tim': '2 Timothy', '2 Ti': '2 Timothy',
+    'Tito': 'Titus', 'Tit': 'Titus',
+    'Filemón': 'Philemon', 'Filemon': 'Philemon', 'Flm': 'Philemon', 'Phm': 'Philemon',
+    'Hebreos': 'Hebrews', 'Heb': 'Hebrews',
+    'Santiago': 'James', 'Sant': 'James', 'Stg': 'James', 'Jas': 'James',
+    '1 Pedro': '1 Peter', '1 Pe': '1 Peter', '1 P': '1 Peter',
+    '2 Pedro': '2 Peter', '2 Pe': '2 Peter', '2 P': '2 Peter',
+    '1 Juan': '1 John', '1 Jn': '1 John',
+    '2 Juan': '2 John', '2 Jn': '2 John',
+    '3 Juan': '3 John', '3 Jn': '3 John',
+    'Judas': 'Jude', 'Jud': 'Jude',
+    'Apocalipsis': 'Revelation', 'Apoc': 'Revelation', 'Ap': 'Revelation', 'Rev': 'Revelation'
+};
+
+const WORD_CHAR_RE = /[\p{L}\p{N}]/u;
+
+function escapeRegExp(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function normalizeBookKey(s) {
+    return s
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/\./g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+}
+
+const BOOK_LOOKUP = {};
+Object.keys(BOOK_ES_TO_EN).forEach(k => {
+    BOOK_LOOKUP[normalizeBookKey(k)] = BOOK_ES_TO_EN[k];
+});
+
+const BOOK_PATTERN = Object.keys(BOOK_ES_TO_EN)
+    .map(k => k.replace(/\./g, '').trim())
+    .filter(Boolean)
+    .sort((a, b) => b.length - a.length)
+    .map(k => k.split(/\s+/).map(escapeRegExp).join('\\s+'))
+    .filter((v, i, arr) => arr.indexOf(v) === i)
+    .join('|');
+
+const BIBLE_REF_RE = new RegExp(
+    '((?:' + BOOK_PATTERN + '))\\.?\\s+(\\d+):(\\d+(?:\\s*[-–—]\\s*\\d+)?(?:\\s*,\\s*\\d+(?:\\s*[-–—]\\s*\\d+)?)*)',
+    'giu'
+);
+
+function lookupBook(raw) {
+    return BOOK_LOOKUP[normalizeBookKey(raw)] || null;
+}
+
+function buildGatewayUrl(bookEn, chapter, versesRaw) {
+    const verses = versesRaw
+        .replace(/\s*[-–—]\s*/g, '-')
+        .replace(/\s*,\s*/g, ',');
+    const search = bookEn + ' ' + chapter + ':' + verses;
+    return 'https://www.biblegateway.com/passage/?search=' +
+        encodeURIComponent(search) + '&version=RVR1960';
+}
+
+function linkifyBibleRefs(root) {
+    if (!root) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+            if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            const parent = node.parentElement;
+            if (!parent) return NodeFilter.FILTER_REJECT;
+            if (parent.closest('a, script, style, textarea')) return NodeFilter.FILTER_REJECT;
+            return NodeFilter.FILTER_ACCEPT;
+        }
+    });
+    const nodes = [];
+    let n;
+    while ((n = walker.nextNode())) nodes.push(n);
+
+    nodes.forEach(node => {
+        const text = node.nodeValue;
+        let lastIndex = 0;
+        let changed = false;
+        const frag = document.createDocumentFragment();
+        BIBLE_REF_RE.lastIndex = 0;
+        let match;
+        while ((match = BIBLE_REF_RE.exec(text)) !== null) {
+            const start = match.index;
+            const end = start + match[0].length;
+            const before = start > 0 ? text[start - 1] : '';
+            const after = end < text.length ? text[end] : '';
+            if ((before && WORD_CHAR_RE.test(before)) || (after && WORD_CHAR_RE.test(after))) {
+                continue;
+            }
+            const bookEn = lookupBook(match[1]);
+            if (!bookEn) continue;
+            const url = buildGatewayUrl(bookEn, match[2], match[3]);
+            if (start > lastIndex) {
+                frag.appendChild(document.createTextNode(text.slice(lastIndex, start)));
+            }
+            const a = document.createElement('a');
+            a.href = url;
+            a.textContent = match[0];
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.className = 'ref-link';
+            a.title = 'Leer ' + match[0] + ' (RVR1960, BibleGateway)';
+            frag.appendChild(a);
+            lastIndex = end;
+            changed = true;
+        }
+        if (!changed) return;
+        if (lastIndex < text.length) {
+            frag.appendChild(document.createTextNode(text.slice(lastIndex)));
+        }
+        node.parentNode.replaceChild(frag, node);
+    });
+}
+
+function ensureLinkTargets(root) {
+    root.querySelectorAll('a[href]').forEach(a => {
+        if (!a.getAttribute('target')) {
+            a.setAttribute('target', '_blank');
+        }
+        if (!a.getAttribute('rel')) {
+            a.setAttribute('rel', 'noopener noreferrer');
+        }
+        a.classList.add('ref-link');
+    });
+}
+
 async function initLibrary() {
-    // 1. Cargar estudios guardados localmente primero
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
         try {
@@ -560,7 +763,6 @@ async function initLibrary() {
         }
     }
 
-    // 2. Intentar descargar el archivo maestro desde GitHub Pages (sin caché)
     let cloudFirstId = '';
     try {
         const response = await fetch('estudios_maestro.tsv?t=' + Date.now());
@@ -572,12 +774,10 @@ async function initLibrary() {
         console.log('Modo offline o local: usando biblioteca del dispositivo.');
     }
 
-    // 3. Si no hay nada en la nube ni en local, cargar ejemplo
     if (Object.keys(library).length === 0) {
         addTSVToLibrary(SAMPLE_TSV, false, 'Ejemplo');
     }
 
-    // Priorizar el primer estudio del archivo maestro en la nube si existe
     if (cloudFirstId) {
         activeId = cloudFirstId;
     } else if (!activeId || !library[activeId]) {
@@ -737,15 +937,6 @@ function importLibrary(event) {
     reader.readAsText(file);
 }
 
-function ensureLinkTargets(root) {
-    root.querySelectorAll('a.ref-link').forEach(a => {
-        if (!a.getAttribute('target')) {
-            a.setAttribute('target', '_blank');
-            a.setAttribute('rel', 'noopener noreferrer');
-        }
-    });
-}
-
 function renderStudy(studyObj) {
     if (!studyObj) return;
     const lines = studyObj.tsv.split(/\r?\n/).filter(line => line.trim() !== '');
@@ -761,7 +952,10 @@ function renderStudy(studyObj) {
         const cols = line.split('\t');
         if (cols[0].trim().toUpperCase() === 'META') {
             document.getElementById('studyTitle').textContent = cols[1] || 'Estudio Fenomenológico';
-            document.getElementById('studySubtitle').innerHTML = cols[2] || '';
+            const subtitleEl = document.getElementById('studySubtitle');
+            subtitleEl.innerHTML = cols[2] || '';
+            linkifyBibleRefs(subtitleEl);
+            ensureLinkTargets(subtitleEl);
             return;
         }
         if (cols.length < 10) return;
@@ -807,6 +1001,7 @@ function renderStudy(studyObj) {
             ${spiritualHTML}
         `;
         container.appendChild(card);
+        linkifyBibleRefs(card);
         ensureLinkTargets(card);
         cardIndex++;
     });
@@ -835,7 +1030,11 @@ function filterOptions(category, btn) {
         'mix': '🪨 <strong>Puente SER / HACER (Construir sobre la Roca):</strong> Unidad donde la convicción interior se valida en la obediencia ante la crisis (Mat. 7:24).'
     };
     const legendEl = document.getElementById('filterLegend');
-    if (legendEl) legendEl.innerHTML = legends[category] || legends['all'];
+    if (legendEl) {
+        legendEl.innerHTML = legends[category] || legends['all'];
+        linkifyBibleRefs(legendEl);
+        ensureLinkTargets(legendEl);
+    }
 
     const selector = document.getElementById('questionSelector');
     const options = selector.options;
